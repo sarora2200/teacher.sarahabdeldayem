@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" id="htmlRoot">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>اللهجة المصرية للأطفال | Egyptian Arabic for Kids</title>
+<link rel="icon" type="image/png" href="../../../images/quran.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&family=Poppins:wght@400;500;700;900&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --bg-dark: #0a1628;
+    --gold: #f5c542;
+    --gold-dark: #d4a24c;
+    --gold-soft: #ffe08a;
+    --teal: #2dd4bf;
+    --pink: #ff6b9d;
+    --green: #4caf50;
+    --text: #eaf2ff;
+    --text-soft: #b8cce6;
+    --card-bg: rgba(255, 255, 255, 0.06);
+    --card-border: rgba(245, 197, 66, 0.25);
+    --nav-bg: rgba(10, 22, 40, 0.92);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html[lang="ar"] body { font-family: 'Tajawal', sans-serif; }
+  html[lang="en"] body { font-family: 'Poppins', sans-serif; }
+  .font-ar { font-family: 'Amiri', serif; }
+
+  body {
+    background: radial-gradient(circle at 20% 10%, #1a3355 0%, var(--bg-dark) 55%, #050b14 100%);
+    color: var(--text);
+    min-height: 100vh;
+    line-height: 1.7;
+    padding-top: 70px;
+  }
+  html[lang="ar"] .en-only { display: none !important; }
+  html[lang="en"] .ar-only { display: none !important; }
+  .container { max-width: 1000px; margin: 0 auto; padding: 0 24px; }
+
+  /* Toolbar */
+  .top-toolbar {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    background: var(--nav-bg);
+    border-bottom: 1px solid var(--card-border);
+    backdrop-filter: blur(12px);
+  }
+  .toolbar-inner {
+    max-width: 1000px; margin: 0 auto; padding: 0 24px;
+    height: 70px; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  }
+  .toolbar-brand {
+    display: flex; align-items: center; gap: 10px;
+    font-weight: 900; font-size: 1.1rem; color: var(--gold); text-decoration: none;
+  }
+  .brand-mark {
+    width: 34px; height: 34px;
+    background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+    color: #1a1200; border-radius: 50%;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-family: 'Amiri', serif; font-weight: 700;
+  }
+  .toolbar-nav { display: flex; align-items: center; gap: 6px; flex: 1; justify-content: center; }
+  .toolbar-nav a {
+    color: var(--text-soft); text-decoration: none; font-weight: 700;
+    font-size: 0.88rem; padding: 8px 14px; border-radius: 50px;
+    transition: all 0.25s;
+  }
+  .toolbar-nav a:hover { background: rgba(245,197,66,0.12); color: var(--gold); }
+  .lang-toggle {
+    display: flex; background: rgba(255,255,255,0.06);
+    border: 1px solid var(--card-border); border-radius: 50px; padding: 3px;
+  }
+  .lang-toggle button {
+    border: none; background: transparent; color: var(--text-soft);
+    font-family: inherit; font-weight: 700; font-size: 0.82rem;
+    padding: 6px 14px; border-radius: 50px; cursor: pointer;
+  }
+  .lang-toggle button.active {
+    background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+    color: #1a1200;
+  }
+  .mobile-menu-btn {
+    display: none; background: transparent; border: 1px solid var(--card-border);
+    color: var(--gold); font-size: 1.3rem; padding: 6px 12px;
+    border-radius: 12px; cursor: pointer;
+  }
+
+  /* Header */
+  header { text-align: center; padding: 40px 20px 20px; }
+  .brand-badge {
+    display: inline-block; background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+    color: #1a1200; font-weight: 700; padding: 8px 22px;
+    border-radius: 50px; font-size: 0.9rem; margin-bottom: 20px;
+  }
+  h1 {
+    font-size: clamp(1.8rem, 4.5vw, 2.6rem); font-weight: 900;
+    background: linear-gradient(135deg, #fff, var(--gold));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text; margin-bottom: 12px;
+  }
+  .subtitle { color: var(--text-soft); font-size: 1.05rem; max-width: 640px; margin: 0 auto 20px; }
+  .btn-quiet {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-weight: 700; padding: 10px 24px; border-radius: 50px;
+    text-decoration: none; color: var(--text);
+    border: 2px solid var(--card-border); transition: all 0.3s;
+  }
+  .btn-quiet:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* Lessons grid */
+  .lessons-section { padding: 20px 0 60px; }
+  .section-heading { text-align: center; margin-bottom: 30px; }
+  .eyebrow {
+    display: inline-block; font-size: 0.75rem; font-weight: 800;
+    letter-spacing: 2px; color: var(--gold); text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .section-heading h2 { font-size: clamp(1.4rem, 3vw, 1.9rem); font-weight: 800; }
+
+  .lessons-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+  }
+  .lesson-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 22px;
+    padding: 28px 22px;
+    text-decoration: none;
+    color: var(--text);
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    backdrop-filter: blur(10px);
+  }
+  .lesson-card::before {
+    content: ""; position: absolute; top: 0; left: 0; right: 0;
+    height: 5px; background: var(--accent, var(--gold));
+  }
+  .lesson-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+    border-color: var(--accent, var(--gold));
+  }
+  .lesson-card .icon {
+    font-size: 3rem; margin-bottom: 14px; display: block;
+    font-family: 'Amiri', serif; color: var(--accent, var(--gold));
+  }
+  .lesson-card .kicker {
+    font-size: 0.7rem; font-weight: 800; letter-spacing: 1.5px;
+    color: var(--accent, var(--gold)); text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .lesson-card h3 {
+    font-size: 1.3rem; font-weight: 800; margin-bottom: 8px; line-height: 1.3;
+  }
+  .lesson-card .ar-name {
+    display: block; font-family: 'Amiri', serif;
+    font-size: 1.4rem; color: var(--accent, var(--gold));
+    font-weight: 700; margin-top: 2px;
+  }
+  .lesson-card p {
+    color: var(--text-soft); font-size: 0.9rem;
+    margin-bottom: 16px; flex-grow: 1;
+  }
+  .lesson-card .meta {
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 0.85rem; font-weight: 700; color: var(--accent, var(--gold));
+    padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.1);
+  }
+
+  .card-gold { --accent: #f5c542; }
+  .card-sage { --accent: #8ba888; }
+  .card-peach { --accent: #e8b48c; }
+  .card-lilac { --accent: #b8a5d1; }
+  .card-sky { --accent: #7ec8e3; }
+  .card-rose { --accent: #ff6b9d; }
+
+  footer {
+    text-align: center; padding: 40px 24px;
+    color: var(--text-soft); font-size: 0.9rem;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    margin-top: 40px;
+  }
+
+  @media (max-width: 850px) {
+    .toolbar-nav {
+      display: none; position: absolute; top: 70px;
+      left: 0; right: 0; background: var(--nav-bg);
+      flex-direction: column; padding: 12px 24px;
+      border-bottom: 1px solid var(--card-border);
+      gap: 4px; align-items: stretch;
+    }
+    .toolbar-nav.open { display: flex; }
+    .toolbar-nav a { padding: 12px 16px; text-align: center; }
+    .mobile-menu-btn { display: inline-block; }
+    .toolbar-brand .brand-text { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="top-toolbar">
+  <div class="toolbar-inner">
+    <a href="../../index.html" class="toolbar-brand">
+      <span class="brand-mark">ن</span>
+      <span class="brand-text">
+        <span class="en-only">Learning with Sarah</span>
+        <span class="ar-only">سارة للتعلّم</span>
+      </span>
+    </a>
+    <nav class="toolbar-nav" id="toolbarNav">
+      <a href="#lessons"><span class="en-only">Lessons</span><span class="ar-only">الدروس</span></a>
+      <a href="masry-adults.html"><span class="en-only">For Adults</span><span class="ar-only">للبالغين</span></a>
+      <a href="../../index.html"><span class="en-only">Home</span><span class="ar-only">الرئيسية</span></a>
+    </nav>
+    <div class="lang-toggle">
+      <button id="btnEn" class="active" onclick="setLang('en')">🇬🇧 EN</button>
+      <button id="btnAr" onclick="setLang('ar')">🇪🇬 ع</button>
+    </div>
+    <button class="mobile-menu-btn" onclick="toggleMenu()">☰</button>
+  </div>
+</div>
+
+<div class="container">
+  <header>
+    <div class="brand-badge">
+      <span class="en-only">🇪🇬 Egyptian Arabic for Kids • Ages 5+</span>
+      <span class="ar-only">🇪🇬 اللهجة المصرية للأطفال • من 5 سنوات</span>
+    </div>
+    <h1>
+      <span class="en-only">Egyptian Arabic <em class="font-ar">for Kids</em></span>
+      <span class="ar-only">اللهجة المصرية <em class="font-ar">للأطفال</em></span>
+    </h1>
+    <p class="subtitle">
+      <span class="en-only">Fun, colorful lessons with games, songs, and stories — perfect for young learners.</span>
+      <span class="ar-only">دروس ممتعة وملونة مع ألعاب وأناشيد وقصص — مثالية للصغار.</span>
+    </p>
+    <a class="btn-quiet" href="./masry-hub.html">
+      <span class="en-only">← Home</span><span class="ar-only">الرئيسية →</span>
+    </a>
+  </header>
+
+  <section class="lessons-section" id="lessons">
+    <div class="section-heading">
+      <span class="eyebrow">
+        <span class="en-only">KIDS LESSONS</span>
+        <span class="ar-only">دروس الأطفال</span>
+      </span>
+      <h2>
+        <span class="en-only">Pick a lesson and start playing!</span>
+        <span class="ar-only">اختار درس وابدأ اللعب!</span>
+      </h2>
+    </div>
+
+    <div class="lessons-grid">
+
+      <a class="lesson-card card-rose" href="masry.html">
+        <span class="icon">🐣</span>
+        <span class="kicker"><span class="en-only">STARTER</span><span class="ar-only">البداية</span></span>
+        <h3>
+          <span class="en-only">Word Adventure</span>
+          <span class="ar-name">مغامرة الكلمات</span>
+        </h3>
+        <p>
+          <span class="en-only">48 words across 6 categories with matching game and stars.</span>
+          <span class="ar-only">48 كلمة في 6 فئات مع لعبة مطابقة ونجوم.</span>
+        </p>
+        <span class="meta">
+          <span class="en-only">Start</span><span class="ar-only">ابدأ</span>
+          <span>→</span>
+        </span>
+      </a>
+
+      <a class="lesson-card card-gold" href="#">
+        <span class="icon">👋</span>
+        <span class="kicker"><span class="en-only">LESSON 1</span><span class="ar-only">الدرس 1</span></span>
+        <h3>
+          <span class="en-only">Greetings & Hello</span>
+          <span class="ar-name">التحيات والسلام</span>
+        </h3>
+        <p>
+          <span class="en-only">Learn how to say hi, bye, good morning, and thank you in Egyptian Arabic.</span>
+          <span class="ar-only">اتعلم إزاي تقول أهلاً، سلام، صباح الخير، وشكراً بالمصري.</span>
+        </p>
+        <span class="meta">
+          <span class="en-only">Start</span><span class="ar-only">ابدأ</span>
+          <span>→</span>
+        </span>
+      </a>
+
+      <a class="lesson-card card-sky" href="#">
+        <span class="icon">🔢</span>
+        <span class="kicker"><span class="en-only">LESSON 2</span><span class="ar-only">الدرس 2</span></span>
+        <h3>
+          <span class="en-only">Numbers 1–10</span>
+          <span class="ar-name">الأرقام من 1 لـ 10</span>
+        </h3>
+        <p>
+          <span class="en-only">Count from one to ten in Egyptian Arabic with fun rhymes.</span>
+          <span class="ar-only">اعد من واحد لعشرة بالمصري مع أناشيد ممتعة.</span>
+        </p>
+        <span class="meta">
+          <span class="en-only">Start</span><span class="ar-only">ابدأ</span>
+          <span>→</span>
+        </span>
+      </a>
+
+      <a class="lesson-card card-peach" href="#">
+        <span class="icon">🎨</span>
+        <span class="kicker"><span class="en-only">LESSON 3</span><span class="ar-only">الدرس 3</span></span>
+        <h3>
+          <span class="en-only">Colors</span>
+          <span class="ar-name">الألوان</span>
+        </h3>
+        <p>
+          <span class="en-only">Red, blue, green, yellow — learn colors with pictures and games.</span>
+          <span class="ar-only">أحمر، أزرق، أخضر، أصفر — اتعلم الألوان بالصور والألعاب.</span>
+        </p>
+        <span class="meta">
+          <span class="en-only">Start</span><span class="ar-only">ابدأ</span>
+          <span>→</span>
+        </span>
+      </a>
+
+      <a class="lesson-card card-sage" href="#">
+        <span class="icon">🐾</span>
+        <span class="kicker"><span class="en-only">LESSON 4</span><span class="ar-only">الدرس 4</span></span>
+        <h3>
+          <span class="en-only">Animals</span>
+          <span class="ar-name">الحيوانات</span>
+        </h3>
+        <p>
+          <span class="en-only">Cats, dogs, birds and more — with sounds and pictures.</span>
+          <span class="ar-only">قطط، كلاب، عصافير وأكثر — مع الأصوات والصور.</span>
+        </p>
+        <span class="meta">
+          <span class="en-only">Start</span><span class="ar-only">ابدأ</span>
+          <span>→</span>
+        </span>
+      </a>
+
+      <a class="lesson-card card-lilac" href="#">
+        <span class="icon">👨‍👩‍👧</span>
+        <span class="kicker"><span class="en-only">LESSON 5</span><span class="ar-only">الدرس 5</span></span>
+        <h3>
+          <span class="en-only">My Family</span>
+          <span class="ar-name">عيلتي</span>
+        </h3>
+        <p>
+          <span class="en-only">Baba, Mama, brother, sister — talk about your family in Egyptian Arabic.</span>
+          <span class="ar-only">بابا، ماما، أخويا، أختي — اتكلم عن عيلتك بالمصري.</span>
+        </p>
+        <span class="meta">
+          <span class="en-only">Start</span><span class="ar-only">ابدأ</span>
+          <span>→</span>
+        </span>
+      </a>
+
+      <a class="lesson-card card-gold" href="#">
+        <span class="icon">🍎</span>
+        <span class="kicker"><span class="en-only">LESSON 6</span><span class="ar-only">الدرس 6</span></span>
+        <h3>
+          <span class="en-only">Food & Drinks</span>
+          <span class="ar-name">الأكل والشرب</span>
+        </h3>
+        <p>
+          <span class="en-only">Bread, cheese, milk, watermelon — learn food words with fun games.</span>
+          <span class="ar-only">عيش، جبنة، لبن، بطيخ — اتعلم كلمات الأكل مع ألعاب ممتعة.</span>
+        </p>
+        <span class="meta">
+          <span class="en-only">Start</span><span class="ar-only">ابدأ</span>
+          <span>→</span>
+        </span>
+      </a>
+
+      <a class="lesson-card card-sky" href="#">
+        <span class="icon">🎵</span>
+        <span class="kicker"><span class="en-only">SONGS</span><span class="ar-only">أناشيد</span></span>
+        <h3>
+          <span class="en-only">Nursery Rhymes</span>
+          <span class="ar-name">أغاني الأطفال</span>
+        </h3>
+        <p>
+          <span class="en-only">Sing along to classic Egyptian kids' songs and learn new words.</span>
+          <span class="ar-only">غني مع أغاني الأطفال المصرية الكلاسيكية واتعلم كلمات جديدة.</span>
+        </p>
+        <span class="meta">
+          <span class="en-only">Start</span><span class="ar-only">ابدأ</span>
+          <span>→</span>
+        </span>
+      </a>
+
+    </div>
+  </section>
+</div>
+
+<footer>
+  <p>© <span id="year"></span> — <span class="en-only">Learning with Sarah</span><span class="ar-only">سارة للتعلّم</span></p>
+</footer>
+
+<script>
+let currentLang = "en";
+function setLang(lang) {
+  currentLang = lang;
+  const html = document.getElementById("htmlRoot");
+  html.lang = lang;
+  html.dir = lang === "ar" ? "rtl" : "ltr";
+  document.getElementById("btnEn").classList.toggle("active", lang === "en");
+  document.getElementById("btnAr").classList.toggle("active", lang === "ar");
+  try { localStorage.setItem("preferredLangMasryKids", lang); } catch(e) {}
+}
+try {
+  const saved = localStorage.getItem("preferredLangMasryKids");
+  if (saved === "ar") setLang("ar");
+} catch(e) {}
+
+function toggleMenu() {
+  document.getElementById("toolbarNav").classList.toggle("open");
+}
+document.querySelectorAll(".toolbar-nav a").forEach(link => {
+  link.addEventListener("click", () => document.getElementById("toolbarNav").classList.remove("open"));
+});
+document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>

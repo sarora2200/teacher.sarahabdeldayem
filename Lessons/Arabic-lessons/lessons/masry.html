@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>اتعلم مصري - مغامرة البطل الصغير</title>
+<link rel="icon" type="image/png" href="../../../images/quran.png">
+<link rel="apple-touch-icon" href="images/quran.png">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Comic Sans MS', 'Tahoma', sans-serif; }
+  
+  body {
+    background: linear-gradient(135deg, #FFE5B4 0%, #FFB6C1 50%, #87CEEB 100%);
+    min-height: 100vh;
+    padding: 10px;
+    overflow-x: hidden;
+  }
+  
+  .screen { display: none; max-width: 950px; margin: 0 auto; }
+  .screen.active { display: block; animation: fadeIn 0.5s; }
+  
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  
+  /* === الشريط العلوي === */
+  .topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #FF6B9D;
+    border-radius: 20px;
+    padding: 10px 15px;
+    color: white;
+    box-shadow: 0 5px 0 #C44B78;
+    margin-bottom: 15px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  
+  .topbar .info { font-size: 1.1em; font-weight: bold; }
+  .topbar .stars-box {
+    background: rgba(255,255,255,0.25);
+    padding: 5px 12px;
+    border-radius: 15px;
+  }
+  
+  /* === الشاشة الرئيسية === */
+  .hero {
+    text-align: center;
+    background: white;
+    border-radius: 30px;
+    padding: 30px 20px;
+    box-shadow: 0 8px 0 rgba(0,0,0,0.15);
+    margin-top: 20px;
+  }
+  
+  .hero h1 { font-size: 2.2em; color: #FF6B9D; margin-bottom: 10px; }
+  .hero p { font-size: 1.2em; color: #555; margin-bottom: 25px; }
+  .hero .mascot { font-size: 5em; margin-bottom: 15px; animation: float 3s ease-in-out infinite; }
+  
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+  }
+  
+  .big-btn {
+    background: #4CAF50;
+    color: white;
+    border: none;
+    padding: 18px 40px;
+    font-size: 1.4em;
+    border-radius: 25px;
+    cursor: pointer;
+    box-shadow: 0 6px 0 #2E7D32;
+    font-weight: bold;
+    margin: 8px;
+    transition: all 0.15s;
+  }
+  
+  .big-btn:hover { transform: translateY(-3px); box-shadow: 0 9px 0 #2E7D32; }
+  .big-btn:active { transform: translateY(3px); box-shadow: 0 3px 0 #2E7D32; }
+  .big-btn.orange { background: #FF9800; box-shadow: 0 6px 0 #E65100; }
+  .big-btn.orange:active { box-shadow: 0 3px 0 #E65100; }
+  .big-btn.purple { background: #9C27B0; box-shadow: 0 6px 0 #6A1B9A; }
+  .big-btn.purple:active { box-shadow: 0 3px 0 #6A1B9A; }
+  
+  /* === شاشة التعلم === */
+  .categories {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 15px;
+  }
+  
+  .cat-btn {
+    background: white;
+    border: 4px solid #FFD700;
+    border-radius: 18px;
+    padding: 10px 16px;
+    font-size: 1em;
+    cursor: pointer;
+    box-shadow: 0 4px 0 #E6C200;
+    font-weight: bold;
+    color: #333;
+    transition: all 0.2s;
+  }
+  
+  .cat-btn.active { background: #FFD700; transform: scale(1.05); }
+  
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(135px, 1fr));
+    gap: 12px;
+  }
+  
+  .card {
+    background: white;
+    border-radius: 22px;
+    padding: 12px;
+    text-align: center;
+    cursor: pointer;
+    box-shadow: 0 6px 0 rgba(0,0,0,0.15);
+    transition: all 0.25s;
+    border: 4px solid transparent;
+    position: relative;
+  }
+  
+  .card:hover { transform: translateY(-4px) scale(1.03); border-color: #FF6B9D; }
+  .card:active { transform: scale(0.95); }
+  .card.learned { border-color: #4CAF50; background: #E8F5E9; }
+  .card.learned::after {
+    content: '⭐'; position: absolute; top: 5px; left: 8px; font-size: 1.2em;
+  }
+  
+  .card .emoji { font-size: 3.2em; display: block; margin-bottom: 5px; }
+  .card .word { font-size: 1.3em; font-weight: bold; color: #333; }
+  .card .hint { font-size: 0.85em; color: #888; margin-top: 2px; }
+  .card.playing { animation: bounce 0.6s; border-color: #FF6B9D; }
+  
+  @keyframes bounce {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.15); }
+  }
+  
+  /* === شاشة اللعبة === */
+  .game-area {
+    background: white;
+    border-radius: 30px;
+    padding: 25px 20px;
+    text-align: center;
+    box-shadow: 0 8px 0 rgba(0,0,0,0.15);
+  }
+  
+  .game-area h2 { font-size: 1.6em; color: #FF6B9D; margin-bottom: 15px; }
+  
+  .game-prompt {
+    font-size: 5em;
+    margin: 20px 0;
+    animation: pulse 1.5s infinite;
+  }
+  
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+  }
+  
+  .game-question { font-size: 1.4em; color: #333; margin-bottom: 20px; font-weight: bold; }
+  
+  .options {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    max-width: 500px;
+    margin: 0 auto;
+  }
+  
+  .option-btn {
+    background: #FFF9C4;
+    border: 4px solid #FFD700;
+    border-radius: 20px;
+    padding: 18px;
+    font-size: 1.3em;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 0 5px 0 #E6C200;
+    color: #333;
+  }
+  
+  .option-btn:hover { transform: translateY(-3px); }
+  .option-btn:active { transform: scale(0.95); }
+  .option-btn.correct { background: #4CAF50; color: white; border-color: #2E7D32; box-shadow: 0 5px 0 #2E7D32; animation: bounce 0.5s; }
+  .option-btn.wrong { background: #F44336; color: white; border-color: #B71C1C; box-shadow: 0 5px 0 #B71C1C; animation: shake 0.4s; }
+  
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-10px); }
+    75% { transform: translateX(10px); }
+  }
+  
+  .game-progress {
+    font-size: 1.1em;
+    color: #666;
+    margin-top: 20px;
+    font-weight: bold;
+  }
+  
+  /* === شاشة المكافأة === */
+  .reward {
+    background: white;
+    border-radius: 30px;
+    padding: 40px 25px;
+    text-align: center;
+    box-shadow: 0 8px 0 rgba(0,0,0,0.15);
+  }
+  
+  .reward .trophy { font-size: 7em; animation: bounce 1.5s infinite; }
+  .reward h2 { font-size: 2em; color: #FF6B9D; margin: 20px 0; }
+  .reward p { font-size: 1.3em; color: #555; margin-bottom: 25px; }
+  
+  .progress-bar {
+    height: 20px;
+    background: #EEE;
+    border-radius: 10px;
+    overflow: hidden;
+    margin: 15px 0;
+  }
+  
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #4CAF50, #8BC34A);
+    border-radius: 10px;
+    transition: width 0.5s;
+  }
+  
+  .toast {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%) translateY(-100px);
+    background: #4CAF50;
+    color: white;
+    padding: 15px 30px;
+    border-radius: 20px;
+    font-size: 1.2em;
+    font-weight: bold;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+    transition: transform 0.4s;
+    z-index: 999;
+  }
+  
+  .toast.show { transform: translateX(-50%) translateY(0); }
+  
+  .nav-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+  }
+  
+  @media (max-width: 500px) {
+    .hero h1 { font-size: 1.6em; }
+    .cards { grid-template-columns: repeat(2, 1fr); }
+    .card .emoji { font-size: 2.6em; }
+    .card .word { font-size: 1.1em; }
+    .game-prompt { font-size: 4em; }
+    .options { grid-template-columns: 1fr; }
+    .big-btn { padding: 14px 25px; font-size: 1.1em; }
+    .topbar .info { font-size: 0.9em; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== الشاشة الرئيسية ===== -->
+<div class="screen active" id="homeScreen">
+  <div class="hero">
+    <div class="mascot">🐣</div>
+    <h1>مغامرة البطل الصغير</h1>
+    <p>اتعلم اللهجة المصرية وألعب وأكسب نجوم!</p>
+    <div class="nav-buttons">
+      <button class="big-btn" onclick="startLearning()">📚 اتعلم الكلمات</button>
+      <button class="big-btn orange" onclick="startGame()">🎮 العب</button>
+      <button class="big-btn purple" onclick="showProgress()">🏆 نجومي</button>
+    </div>
+    <div style="margin-top:25px; font-size:0.95em; color:#888;">
+      ⏱️ الجلسة الكاملة حوالي 30 دقيقة
+    </div>
+  </div>
+</div>
+
+<!-- ===== شاشة التعلم ===== -->
+<div class="screen" id="learnScreen">
+  <div class="topbar">
+    <span class="info">📚 اتعلم الكلمات</span>
+    <span class="stars-box">⭐ <span id="starsTop">0</span></span>
+    <button onclick="goHome()" style="background:white;border:none;padding:8px 15px;border-radius:15px;cursor:pointer;font-weight:bold;color:#FF6B9D;">🏠</button>
+  </div>
+  
+  <div class="categories">
+    <button class="cat-btn active" onclick="changeCategory('animals', this)">🐾 حيوانات</button>
+    <button class="cat-btn" onclick="changeCategory('food', this)">🍎 أكل</button>
+    <button class="cat-btn" onclick="changeCategory('family', this)">👨‍👩‍👧 عيلة</button>
+    <button class="cat-btn" onclick="changeCategory('colors', this)">🎨 ألوان</button>
+    <button class="cat-btn" onclick="changeCategory('body', this)">👋 جسم</button>
+    <button class="cat-btn" onclick="changeCategory('home', this)">🏠 بيت</button>
+  </div>
+  
+  <div class="cards" id="cardsContainer"></div>
+  
+  <div class="nav-buttons">
+    <button class="big-btn orange" onclick="startGame()">🎮 جاهز للعبة؟</button>
+  </div>
+</div>
+
+<!-- ===== شاشة اللعبة ===== -->
+<div class="screen" id="gameScreen">
+  <div class="topbar">
+    <span class="info">🎮 لعبة المطابقة</span>
+    <span class="stars-box">⭐ <span id="starsTop2">0</span></span>
+    <button onclick="goHome()" style="background:white;border:none;padding:8px 15px;border-radius:15px;cursor:pointer;font-weight:bold;color:#FF6B9D;">🏠</button>
+  </div>
+  
+  <div class="game-area">
+    <h2 id="gameTitle">🎯 ايه ده؟</h2>
+    <div class="game-prompt" id="gamePrompt">🐱</div>
+    <div class="game-question" id="gameQuestion">اختار الكلمة الصح</div>
+    <div class="options" id="optionsContainer"></div>
+    <div class="game-progress" id="gameProgress">سؤال 1 من 10</div>
+  </div>
+</div>
+
+<!-- ===== شاشة المكافأة ===== -->
+<div class="screen" id="rewardScreen">
+  <div class="reward">
+    <div class="trophy">🏆</div>
+    <h2 id="rewardTitle">برافو عليك يا بطل!</h2>
+    <p id="rewardText">لعب كويس أوي!</p>
+    <div class="progress-bar">
+      <div class="progress-fill" id="rewardProgress" style="width:0%"></div>
+    </div>
+    <p style="font-size:1.1em; color:#FF6B9D; font-weight:bold;" id="rewardStars">⭐ 0 نجمة</p>
+    <div class="nav-buttons">
+      <button class="big-btn" onclick="startGame()">🔁 العب تاني</button>
+      <button class="big-btn purple" onclick="showProgress()">🏆 شوف نجومي</button>
+      <button class="big-btn orange" onclick="goHome()">🏠 الرئيسية</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== شاشة التقدم ===== -->
+<div class="screen" id="progressScreen">
+  <div class="topbar">
+    <span class="info">🏆 نجومي</span>
+    <button onclick="goHome()" style="background:white;border:none;padding:8px 15px;border-radius:15px;cursor:pointer;font-weight:bold;color:#FF6B9D;">🏠</button>
+  </div>
+  <div class="reward">
+    <div style="font-size:5em;">⭐</div>
+    <h2>إنت بطل حقيقي!</h2>
+    <p style="font-size:2.5em; color:#FFD700; font-weight:bold;" id="totalStars">0</p>
+    <p>نجمة جمعتها</p>
+    <div style="margin:25px 0;">
+      <div class="progress-bar">
+        <div class="progress-fill" id="progressFill" style="width:0%"></div>
+      </div>
+      <p style="margin-top:10px;" id="progressText">لسه في البداية</p>
+    </div>
+    <div class="nav-buttons">
+      <button class="big-btn" onclick="startLearning()">📚 كمل تعلم</button>
+      <button class="big-btn orange" onclick="startGame()">🎮 العب</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ====== البيانات ======
+const data = {
+  animals: [
+    { emoji: '🐱', word: 'قُطّة', hint: 'بتقول مياو' },
+    { emoji: '🐶', word: 'كَلب', hint: 'بيقول هَو هَو' },
+    { emoji: '🐔', word: 'فَرخة', hint: 'بتقول كاك كاك' },
+    { emoji: '🐮', word: 'بَقَرة', hint: 'بتقول مُو' },
+    { emoji: '🐴', word: 'حُصان', hint: 'بيجري بسرعة' },
+    { emoji: '🐟', word: 'سَمكة', hint: 'بتعوم في الميّة' },
+    { emoji: '🦆', word: 'بَطة', hint: 'بتقول كواك كواك' },
+    { emoji: '🐘', word: 'فيل', hint: 'كبير أوي' }
+  ],
+  food: [
+    { emoji: '🍞', word: 'عيش', hint: 'بنعمله ساندويتش' },
+    { emoji: '🧀', word: 'جبنة', hint: 'بيضا وطعمها حلو' },
+    { emoji: '🍎', word: 'تُفاحة', hint: 'حمرا وحلوة' },
+    { emoji: '🍌', word: 'موزة', hint: 'صفرا وطعمها حلو' },
+    { emoji: '🥛', word: 'لبن', hint: 'بنشربه الصبح' },
+    { emoji: '🍚', word: 'رُز', hint: 'بناكله مع الفراخ' },
+    { emoji: '🍗', word: 'فراخ', hint: 'لذيذة أوي' },
+    { emoji: '🍉', word: 'بطيخ', hint: 'أحمر وحلو في الصيف' }
+  ],
+  family: [
+    { emoji: '👨', word: 'بابا', hint: 'أبويا' },
+    { emoji: '👩', word: 'ماما', hint: 'أمي' },
+    { emoji: '👦', word: 'أخويا', hint: 'ابني عمك' },
+    { emoji: '👧', word: 'أختي', hint: 'بنت عمك' },
+    { emoji: '👴', word: 'جِدّو', hint: 'بابا بابا' },
+    { emoji: '👵', word: 'تيتة', hint: 'ماما ماما' },
+    { emoji: '👶', word: 'بيبي', hint: 'صغير أوي' },
+    { emoji: '🧑', word: 'عَمّو', hint: 'أخو بابا' }
+  ],
+  colors: [
+    { emoji: '🔴', word: 'أحمر', hint: 'لون التفاحة' },
+    { emoji: '🔵', word: 'أزرق', hint: 'لون السما' },
+    { emoji: '🟢', word: 'أخضر', hint: 'لون الشجر' },
+    { emoji: '🟡', word: 'أصفر', hint: 'لون الشمس' },
+    { emoji: '⚫', word: 'أسود', hint: 'لون الليل' },
+    { emoji: '⚪', word: 'أبيض', hint: 'لون اللبن' },
+    { emoji: '🟠', word: 'برتقالي', hint: 'لون البرتقان' },
+    { emoji: '🟣', word: 'بنفسجي', hint: 'لون الباذنجان' }
+  ],
+  body: [
+    { emoji: '👁️', word: 'عيني', hint: 'بشوف بيها' },
+    { emoji: '👂', word: 'ودني', hint: 'بسمع بيها' },
+    { emoji: '👃', word: 'مَناخيري', hint: 'بشم بيها' },
+    { emoji: '👄', word: 'بُقّي', hint: 'بكل بيها' },
+    { emoji: '✋', word: 'إيدي', hint: 'بمسك بيها' },
+    { emoji: '🦶', word: 'رِجلي', hint: 'بمشي بيها' },
+    { emoji: '🦷', word: 'سناني', hint: 'بقطع الأكل' },
+    { emoji: '💇', word: 'شعري', hint: 'على راسي' }
+  ],
+  home: [
+    { emoji: '🛏️', word: 'سَرير', hint: 'بنام عليه' },
+    { emoji: '🪑', word: 'كُرسي', hint: 'بنقعد عليه' },
+    { emoji: '🚪', word: 'باب', hint: 'بنفتحه وندخل' },
+    { emoji: '🪟', word: 'شُبّاك', hint: 'بنشوف منه بره' },
+    { emoji: '🍽️', word: 'طَبَق', hint: 'بنحط فيه الأكل' },
+    { emoji: '🥄', word: 'مَعَلقة', hint: 'بنأكل بيها' },
+    { emoji: '🧸', word: 'لُعبة', hint: 'بنلعب بيها' },
+    { emoji: '📺', word: 'تِلِفزيون', hint: 'بنشوف عليه كارتون' }
+  ]
+};
+
+// ====== الحالة (بدون حفظ - تبدأ من الصفر كل مرة) ======
+let state = {
+  stars: 0,
+  learned: {},   // key -> true
+  gamesPlayed: 0,
+  correctAnswers: 0
+};
+
+// امسح أي حفظ قديم من نسخ سابقة
+try { localStorage.removeItem('masryKidsProgress'); } catch(e) {}
+
+// ====== أدوات ======
+function $(id) { return document.getElementById(id); }
+
+function updateStarsUI() {
+  ['starsTop','starsTop2'].forEach(id => { if ($(id)) $(id).textContent = state.stars; });
+}
+
+function showToast(msg) {
+  const t = $('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(t._timer);
+  t._timer = setTimeout(() => t.classList.remove('show'), 1800);
+}
+
+// ====== الصوت معطّل ======
+function speak(word, rate=0.8) {
+  // لا شيء — الصوت معطّل
+  return;
+}
+
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  $(id).classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ====== الشاشات ======
+function goHome() { showScreen('homeScreen'); updateStarsUI(); }
+
+function startLearning() {
+  showScreen('learnScreen');
+  renderCards();
+  updateStarsUI();
+  setTimeout(() => speak('يلا نتعلم كلمات جديدة', 0.85), 400);
+}
+
+let currentCategory = 'animals';
+
+function changeCategory(cat, btn) {
+  currentCategory = cat;
+  document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderCards();
+}
+
+function renderCards() {
+  const container = $('cardsContainer');
+  container.innerHTML = '';
+  data[currentCategory].forEach(item => {
+    const key = currentCategory + '_' + item.word;
+    const card = document.createElement('div');
+    card.className = 'card' + (state.learned[key] ? ' learned' : '');
+    card.innerHTML = `
+      <span class="emoji">${item.emoji}</span>
+      <div class="word">${item.word}</div>
+      <div class="hint">${item.hint}</div>
+    `;
+    card.onclick = () => {
+      card.classList.add('playing');
+      setTimeout(() => card.classList.remove('playing'), 600);
+      speak(item.word);
+      if (!state.learned[key]) {
+        state.learned[key] = true;
+        state.stars++;
+        card.classList.add('learned');
+        updateStarsUI();
+        showToast('⭐ كسبت نجمة!');
+      }
+    };
+    container.appendChild(card);
+  });
+}
+
+// ====== اللعبة ======
+let gameState = {
+  questions: [],
+  currentIndex: 0,
+  correct: 0
+};
+
+function startGame() {
+  // اختيار 10 أسئلة عشوائية من كل الفئات
+  const allItems = [];
+  Object.keys(data).forEach(cat => {
+    data[cat].forEach(item => allItems.push({ ...item, category: cat }));
+  });
+  
+  shuffle(allItems);
+  const selected = allItems.slice(0, 10);
+  
+  gameState.questions = selected.map(item => {
+    const wrongOptions = allItems
+      .filter(x => x.word !== item.word && x.category === item.category)
+      .slice(0, 3)
+      .map(x => x.word);
+    
+    // لو مفيش كفاية من نفس الفئة، هات من كل الفئات
+    while (wrongOptions.length < 3) {
+      const rand = allItems[Math.floor(Math.random() * allItems.length)];
+      if (rand.word !== item.word && !wrongOptions.includes(rand.word)) {
+        wrongOptions.push(rand.word);
+      }
+    }
+    
+    const options = shuffle([item.word, ...wrongOptions]);
+    return { item, options };
+  });
+  
+  gameState.currentIndex = 0;
+  gameState.correct = 0;
+  
+  showScreen('gameScreen');
+  updateStarsUI();
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const q = gameState.questions[gameState.currentIndex];
+  if (!q) { endGame(); return; }
+  
+  $('gamePrompt').textContent = q.item.emoji;
+  $('gameQuestion').textContent = 'اختار الكلمة الصح';
+  $('gameProgress').textContent = `سؤال ${gameState.currentIndex + 1} من ${gameState.questions.length}`;
+  
+  const container = $('optionsContainer');
+  container.innerHTML = '';
+  
+  q.options.forEach(opt => {
+    const btn = document.createElement('button');
+    btn.className = 'option-btn';
+    btn.textContent = opt;
+    btn.onclick = () => handleAnswer(btn, opt, q);
+    container.appendChild(btn);
+  });
+  
+  // نطق السؤال (معطّل)
+  setTimeout(() => speak('ايه ده؟', 0.9), 300);
+}
+
+function handleAnswer(btn, answer, q) {
+  if (btn.disabled) return;
+  
+  const isCorrect = answer === q.item.word;
+  btn.disabled = true;
+  
+  if (isCorrect) {
+    btn.classList.add('correct');
+    gameState.correct++;
+    state.stars++;
+    updateStarsUI();
+    speak(q.item.word);
+    showToast('⭐ صح!');
+  } else {
+    btn.classList.add('wrong');
+    document.querySelectorAll('.option-btn').forEach(b => {
+      if (b.textContent === q.item.word) b.classList.add('correct');
+      b.disabled = true;
+    });
+    showToast('حاول تاني المرة الجاية 💪');
+  }
+  
+  setTimeout(() => {
+    gameState.currentIndex++;
+    renderQuestion();
+  }, 1400);
+}
+
+function endGame() {
+  state.gamesPlayed++;
+  
+  const score = gameState.correct;
+  const total = gameState.questions.length;
+  const percent = Math.round((score / total) * 100);
+  
+  $('rewardTitle').textContent = percent >= 70 ? '🏆 برافو عليك يا بطل!' : '🌟 محاولة حلوة!';
+  $('rewardText').textContent = `عرفت ${score} من ${total} صح!`;
+  $('rewardProgress').style.width = percent + '%';
+  $('rewardStars').textContent = `⭐ ${state.stars} نجمة إجمالي`;
+  
+  showScreen('rewardScreen');
+  speak(percent >= 70 ? 'برافو عليك يا بطل' : 'محاولة حلوة، حاول تاني', 0.85);
+}
+
+// ====== التقدم ======
+function showProgress() {
+  const totalWords = Object.values(data).reduce((sum, arr) => sum + arr.length, 0);
+  const learnedCount = Object.keys(state.learned).length;
+  const percent = Math.round((learnedCount / totalWords) * 100);
+  
+  $('totalStars').textContent = state.stars;
+  $('progressFill').style.width = percent + '%';
+  $('progressText').textContent = `اتعلمت ${learnedCount} من ${totalWords} كلمة (${percent}%)`;
+  
+  showScreen('progressScreen');
+}
+
+// ====== أدوات مساعدة ======
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+// ترحيب (بدون صوت)
+window.addEventListener('load', () => {
+  updateStarsUI();
+  setTimeout(() => {
+    if (state.stars === 0) speak('أهلاً بيك يا بطل، يلا نتعلم مع بعض', 0.85);
+  }, 800);
+});
+</script>
+
+</body>
+</html>
