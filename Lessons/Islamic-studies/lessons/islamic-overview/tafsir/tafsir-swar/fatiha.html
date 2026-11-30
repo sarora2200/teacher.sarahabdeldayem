@@ -1,0 +1,1638 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" id="htmlRoot">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tafsir Lesson 1: Surah Al-Fatiha | تفسير سورة الفاتحة</title>
+<link rel="icon" type="image/png" href="../../../../../../images/quran.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&family=Poppins:wght@400;500;700;900&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --pink: #ff6b9d;
+    --pink-dark: #e91e63;
+    --purple: #9c27b0;
+    --purple-light: #ba68c8;
+    --blue: #42a5f5;
+    --blue-dark: #1976d2;
+    --teal: #26c6da;
+    --green: #66bb6a;
+    --orange: #ffa726;
+    --yellow: #ffd54f;
+    --yellow-dark: #f9a825;
+    --red: #ef5350;
+    --text-dark: #2c3e50;
+    --text-soft: #546e7a;
+    --white: #ffffff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html[lang="ar"] body { font-family: 'Tajawal', sans-serif; }
+  html[lang="en"] body { font-family: 'Poppins', sans-serif; }
+  .font-ar { font-family: 'Amiri', serif; }
+
+  body {
+    background: linear-gradient(135deg, #ffe5f0 0%, #e3f2fd 35%, #fff9c4 70%, #e8f5e9 100%);
+    background-attachment: fixed;
+    color: var(--text-dark);
+    min-height: 100vh;
+    line-height: 1.8;
+    padding-top: 70px;
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  body::before, body::after {
+    content: ""; position: fixed; border-radius: 50%;
+    z-index: 0; pointer-events: none;
+    filter: blur(60px); opacity: 0.35;
+  }
+  body::before { width: 400px; height: 400px; background: var(--pink); top: 10%; left: -150px; }
+  body::after { width: 400px; height: 400px; background: var(--blue); bottom: 10%; right: -150px; }
+
+  html[lang="ar"] .en-only { display: none !important; }
+  html[lang="en"] .ar-only { display: none !important; }
+
+  .container { max-width: 1000px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 1; }
+
+  /* ===== Toolbar ===== */
+  .top-toolbar {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    background: rgba(255, 255, 255, 0.95);
+    border-bottom: 3px solid var(--pink);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 4px 20px rgba(233, 30, 99, 0.15);
+  }
+  .toolbar-inner {
+    max-width: 1000px; margin: 0 auto; padding: 0 24px;
+    height: 70px; display: flex; align-items: center;
+    justify-content: space-between; gap: 16px;
+  }
+  .toolbar-brand {
+    display: flex; align-items: center; gap: 10px;
+    font-weight: 900; font-size: 1.05rem; color: var(--pink-dark);
+    text-decoration: none; white-space: nowrap;
+  }
+  .brand-mark {
+    width: 38px; height: 38px;
+    background: linear-gradient(135deg, var(--pink), var(--purple));
+    color: white; border-radius: 50%;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-family: 'Amiri', serif; font-weight: 700;
+    box-shadow: 0 4px 12px rgba(233, 30, 99, 0.4);
+  }
+  .toolbar-nav { display: flex; align-items: center; gap: 4px; flex: 1; justify-content: center; }
+  .toolbar-nav a {
+    color: var(--text-soft); text-decoration: none;
+    font-weight: 700; font-size: 0.85rem;
+    padding: 8px 12px; border-radius: 50px;
+    transition: all 0.25s; white-space: nowrap;
+  }
+  .toolbar-nav a:hover { background: rgba(255,107,157,0.15); color: var(--pink-dark); }
+  .lang-toggle {
+    display: flex; background: rgba(255,107,157,0.1);
+    border: 2px solid var(--pink);
+    border-radius: 50px; padding: 3px;
+  }
+  .lang-toggle button {
+    border: none; background: transparent; color: var(--text-soft);
+    font-family: inherit; font-weight: 700; font-size: 0.8rem;
+    padding: 6px 12px; border-radius: 50px;
+    cursor: pointer; transition: all 0.3s;
+  }
+  .lang-toggle button.active {
+    background: linear-gradient(135deg, var(--pink), var(--purple));
+    color: white; box-shadow: 0 3px 8px rgba(233,30,99,0.4);
+  }
+  .mobile-menu-btn {
+    display: none; background: transparent;
+    border: 2px solid var(--pink); color: var(--pink-dark);
+    font-size: 1.2rem; padding: 6px 12px;
+    border-radius: 12px; cursor: pointer;
+  }
+
+  /* ===== Hero header with image ===== */
+  header.hero-header {
+    position: relative;
+    text-align: center;
+    padding: 50px 20px 30px;
+    margin-bottom: 30px;
+  }
+  .hero-visual {
+    position: relative;
+    display: inline-block;
+    margin-bottom: 20px;
+  }
+  .hero-img {
+    width: 160px; height: 160px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 6px solid white;
+    box-shadow: 0 12px 30px rgba(233, 30, 99, 0.3);
+    background: var(--yellow);
+  }
+  .hero-visual::before {
+    content: ""; position: absolute;
+    inset: -15px; border-radius: 50%;
+    border: 3px dashed var(--pink);
+    animation: spin 20s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .hero-sticker {
+    position: absolute;
+    bottom: 0; right: -20px;
+    background: var(--yellow);
+    color: #5d4037;
+    font-weight: 900;
+    padding: 8px 14px;
+    border-radius: 50px;
+    border: 3px solid white;
+    font-size: 0.85rem;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    transform: rotate(-8deg);
+  }
+
+  .brand-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--yellow), var(--orange));
+    color: #5d4037; font-weight: 800;
+    padding: 10px 24px; border-radius: 50px;
+    font-size: 0.9rem; margin-bottom: 20px;
+    box-shadow: 0 6px 20px rgba(255,167,38,0.4);
+    animation: wiggle 3s ease-in-out infinite;
+  }
+  @keyframes wiggle {
+    0%, 100% { transform: rotate(0deg); }
+    25% { transform: rotate(-2deg); }
+    75% { transform: rotate(2deg); }
+  }
+  h1 {
+    font-size: clamp(1.9rem, 5vw, 2.8rem); font-weight: 900;
+    color: var(--pink-dark); margin-bottom: 14px; line-height: 1.3;
+    text-shadow: 2px 2px 0 rgba(255,255,255,0.6);
+  }
+  h1 .font-ar {
+    background: linear-gradient(135deg, var(--purple), var(--blue-dark));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .subtitle {
+    color: var(--text-soft); font-size: 1.05rem;
+    max-width: 640px; margin: 0 auto 24px; font-weight: 500;
+  }
+
+  /* ===== Section card ===== */
+  .section {
+    background: var(--white);
+    border-radius: 24px;
+    padding: 0 0 30px;
+    margin-bottom: 28px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    position: relative;
+    overflow: hidden;
+    border-top: 6px solid var(--section-color, var(--pink));
+  }
+  .section:nth-child(2) { --section-color: var(--pink); }
+  .section:nth-child(3) { --section-color: var(--purple); }
+  .section:nth-child(4) { --section-color: var(--blue); }
+  .section:nth-child(5) { --section-color: var(--teal); }
+  .section:nth-child(6) { --section-color: var(--orange); }
+  .section:nth-child(7) { --section-color: var(--green); }
+
+  /* Section banner image */
+  .section-banner {
+    width: 100%;
+    height: 140px;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    padding: 20px 26px;
+  }
+  .section-banner::after {
+    content: "";
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.65) 0%, rgba(0,0,0,0.1) 60%, transparent 100%);
+  }
+  .section-banner .banner-title {
+    position: relative; z-index: 1;
+    color: white; font-weight: 900;
+    font-size: 1.4rem;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+    display: flex; align-items: center; gap: 12px;
+  }
+  .section-banner .banner-icon {
+    font-size: 2rem;
+    background: rgba(255,255,255,0.25);
+    backdrop-filter: blur(8px);
+    border-radius: 12px;
+    padding: 6px 10px;
+    border: 2px solid rgba(255,255,255,0.4);
+  }
+
+  .section-body {
+    padding: 24px 26px 0;
+  }
+
+  .section-header {
+    display: flex; align-items: center; gap: 14px;
+    margin-bottom: 20px;
+    padding-bottom: 16px;
+    border-bottom: 2px dashed rgba(0,0,0,0.08);
+  }
+  .section-num {
+    width: 52px; height: 52px; flex-shrink: 0;
+    background: var(--section-color, var(--pink));
+    color: white; border-radius: 16px;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-weight: 900; font-size: 1.4rem;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+    transform: rotate(-5deg);
+  }
+  .section-title {
+    font-size: 1.3rem; font-weight: 800;
+    color: var(--section-color, var(--pink));
+    line-height: 1.3;
+  }
+  .section-title .time {
+    display: block; font-size: 0.85rem;
+    color: var(--text-soft); font-weight: 600;
+    margin-top: 2px;
+  }
+
+  .section-body > p { color: var(--text-soft); margin-bottom: 18px; font-size: 0.98rem; }
+  .section-body > p strong { color: var(--text-dark); font-weight: 700; }
+
+  /* ===== Videos Section ===== */
+  .videos-section {
+    --section-color: #667eea;
+    padding-bottom: 30px;
+  }
+  .videos-section .section-banner {
+    background: linear-gradient(135deg, rgba(102,126,234,0.9), rgba(245,87,108,0.9)),
+                url('https://images.unsplash.com/photo-1573164713988-8665fc963095?w=1200&q=80') center/cover;
+  }
+  .video-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+    margin-top: 8px;
+  }
+  .video-card {
+    background: #fafbff;
+    border-radius: 20px;
+    padding: 18px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+    border: 3px solid var(--video-color, #667eea);
+    transition: transform 0.3s, box-shadow 0.3s;
+    overflow: hidden;
+  }
+  .video-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 28px rgba(0,0,0,0.15);
+  }
+  .video-card.adult { --video-color: #667eea; }
+  .video-card.kids  { --video-color: #f5576c; }
+
+  .video-card .video-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+    padding-bottom: 12px;
+    border-bottom: 2px dashed rgba(0,0,0,0.08);
+  }
+  .video-card .video-icon {
+    width: 52px; height: 52px; flex-shrink: 0;
+    border-radius: 14px;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 1.8rem;
+    color: white;
+    background: linear-gradient(135deg, var(--video-color, #667eea), #00000033);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  }
+  .video-card .video-head-text { flex: 1; }
+  .video-card .video-title {
+    font-weight: 900;
+    font-size: 1.1rem;
+    color: var(--video-color, #667eea);
+    margin-bottom: 2px;
+    line-height: 1.3;
+  }
+  .video-card .video-subtitle {
+    font-size: 0.85rem;
+    color: var(--text-soft);
+    font-weight: 600;
+  }
+  .video-card .video-frame {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 14px;
+    overflow: hidden;
+    background: #f0f0f0;
+    border: 2px solid rgba(0,0,0,0.06);
+  }
+  .video-card .video-frame iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+    display: block;
+  }
+  .video-card .video-frame.placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #888;
+    font-weight: 700;
+    font-size: 0.9rem;
+    text-align: center;
+    padding: 20px;
+    background: linear-gradient(135deg, #f5f5f5, #e0e0e0);
+    line-height: 1.5;
+  }
+
+  /* ===== Intro illustration ===== */
+  .intro-visual {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin: 20px 0;
+  }
+  .intro-icon {
+    background: linear-gradient(135deg, #fff3e0, #ffe0b2);
+    border-radius: 18px;
+    padding: 20px 10px;
+    text-align: center;
+    border: 2px solid var(--orange);
+    transition: transform 0.3s;
+  }
+  .intro-icon:hover { transform: translateY(-4px) rotate(2deg); }
+  .intro-icon .icon-emoji {
+    font-size: 2.8rem;
+    display: block;
+    margin-bottom: 8px;
+  }
+  .intro-icon .icon-label {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--text-dark);
+  }
+
+  .questions-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .question-item {
+    display: flex; align-items: flex-start; gap: 14px;
+    background: linear-gradient(135deg, #fff3e0, #ffe0b2);
+    border-radius: 16px; padding: 14px 18px;
+    border-inline-start: 4px solid var(--orange);
+    transition: transform 0.2s;
+  }
+  .question-item:hover { transform: translateX(4px); }
+  .question-icon {
+    width: 32px; height: 32px; flex-shrink: 0;
+    background: var(--orange); color: white;
+    border-radius: 50%;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-weight: 900; font-size: 1.1rem;
+  }
+  .question-text { color: var(--text-dark); font-size: 0.97rem; font-weight: 500; padding-top: 4px; }
+
+  /* ===== Definitions with illustrations ===== */
+  .def-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 18px;
+    margin-top: 16px;
+  }
+  .def-card {
+    background: linear-gradient(135deg, #f3e5f5, #e1bee7);
+    border-radius: 22px; padding: 0;
+    border: 2px solid var(--purple-light);
+    transition: transform 0.3s;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .def-card:hover { transform: translateY(-6px) rotate(-1deg); }
+  .def-visual {
+    width: 100%;
+    height: 130px;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .def-visual .visual-emoji {
+    font-size: 3.5rem;
+    filter: drop-shadow(0 4px 8px rgba(0,0,0,0.3));
+  }
+  .def-body { padding: 20px 22px 24px; }
+  .def-card .def-label {
+    display: inline-block;
+    background: var(--purple); color: white;
+    padding: 4px 14px; border-radius: 50px;
+    font-size: 0.72rem; font-weight: 800;
+    margin-bottom: 12px;
+    letter-spacing: 0.5px;
+  }
+  .def-card h3 {
+    font-size: 1.25rem; font-weight: 800;
+    margin-bottom: 6px; color: var(--purple);
+  }
+  .def-card .ar-term {
+    font-family: 'Amiri', serif;
+    font-size: 1.7rem;
+    color: var(--purple);
+    display: block;
+    margin-bottom: 10px;
+    font-weight: 700;
+  }
+  .def-card p { color: var(--text-dark); font-size: 0.95rem; margin: 0; }
+
+  /* ===== Ayat with visual ===== */
+  .ayah-list { display: flex; flex-direction: column; gap: 16px; margin-top: 16px; }
+  .ayah-item {
+    background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+    border-radius: 18px;
+    padding: 18px 20px;
+    display: grid;
+    grid-template-columns: 56px 1fr;
+    gap: 16px;
+    align-items: start;
+    transition: all 0.3s;
+    border: 2px solid transparent;
+  }
+  .ayah-item:hover {
+    border-color: var(--blue);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(33,150,243,0.2);
+  }
+  .ayah-thumb {
+    width: 56px; height: 56px;
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.9rem;
+    background: white;
+    box-shadow: 0 4px 10px rgba(25,118,210,0.2);
+    border: 2px solid var(--blue);
+    flex-shrink: 0;
+  }
+  .ayah-content { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+  .ayah-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .ayah-num {
+    width: 32px; height: 32px;
+    background: linear-gradient(135deg, var(--blue), var(--blue-dark));
+    color: white; border-radius: 50%;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-weight: 900; font-size: 0.9rem;
+    box-shadow: 0 3px 8px rgba(25,118,210,0.3);
+    flex-shrink: 0;
+  }
+  .ayah-text {
+    font-family: 'Amiri', serif;
+    font-size: 1.5rem;
+    color: var(--blue-dark);
+    line-height: 1.9;
+    direction: rtl;
+    text-align: right;
+    font-weight: 700;
+  }
+  .ayah-meaning {
+    color: var(--text-dark);
+    font-size: 0.94rem;
+    padding-top: 10px;
+    border-top: 2px dashed rgba(33,150,243,0.3);
+    font-weight: 500;
+  }
+  .ayah-meaning .meaning-label {
+    display: inline-block;
+    font-size: 0.7rem; font-weight: 800;
+    color: white; background: var(--blue);
+    padding: 3px 10px; border-radius: 50px;
+    letter-spacing: 1px; text-transform: uppercase;
+    margin-inline-end: 8px;
+  }
+
+  /* ===== Quiz ===== */
+  .quiz-list { display: flex; flex-direction: column; gap: 20px; margin-top: 10px; }
+  .quiz-item {
+    background: linear-gradient(135deg, #e0f7fa, #b2ebf2);
+    border-radius: 20px;
+    padding: 22px 24px;
+    border: 2px solid var(--teal);
+  }
+  .quiz-question {
+    font-weight: 800; font-size: 1.05rem;
+    color: #00695c;
+    margin-bottom: 16px;
+    display: flex; align-items: flex-start; gap: 10px;
+  }
+  .quiz-question-num {
+    background: var(--teal); color: white;
+    width: 30px; height: 30px; flex-shrink: 0;
+    border-radius: 50%;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 0.85rem; font-weight: 900;
+  }
+  .quiz-options { display: flex; flex-direction: column; gap: 10px; }
+  .quiz-option {
+    background: white;
+    border: 2px solid rgba(38,198,218,0.3);
+    border-radius: 14px;
+    padding: 14px 18px;
+    cursor: pointer;
+    color: var(--text-dark);
+    font-family: inherit;
+    font-size: 0.97rem;
+    font-weight: 600;
+    text-align: start;
+    transition: all 0.2s;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .quiz-option:hover:not(.disabled) {
+    border-color: var(--teal);
+    background: #e0f7fa;
+    transform: translateX(4px);
+  }
+  .quiz-option.disabled { cursor: default; }
+  .quiz-option.correct {
+    background: linear-gradient(135deg, #c8e6c9, #a5d6a7);
+    border-color: var(--green);
+    color: #1b5e20;
+  }
+  .quiz-option.wrong {
+    background: linear-gradient(135deg, #ffcdd2, #ef9a9a);
+    border-color: var(--red);
+    color: #b71c1c;
+  }
+  .quiz-option .opt-letter {
+    width: 30px; height: 30px; flex-shrink: 0;
+    background: rgba(38,198,218,0.2);
+    color: #00695c;
+    border-radius: 50%;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-weight: 900; font-size: 0.85rem;
+  }
+  .quiz-option.correct .opt-letter { background: var(--green); color: white; }
+  .quiz-option.wrong .opt-letter { background: var(--red); color: white; }
+
+  .quiz-feedback {
+    margin-top: 12px; font-size: 0.9rem;
+    font-weight: 700; display: none;
+  }
+  .quiz-feedback.show { display: block; }
+  .quiz-feedback.ok { color: var(--green); }
+  .quiz-feedback.no { color: var(--red); }
+
+  .quiz-score {
+    text-align: center; margin-top: 24px;
+    font-size: 1.2rem; font-weight: 900;
+    color: #5d4037; padding: 24px;
+    background: linear-gradient(135deg, var(--yellow), var(--orange));
+    border-radius: 18px;
+    display: none;
+    box-shadow: 0 6px 20px rgba(255,167,38,0.4);
+    animation: bounceIn 0.5s;
+  }
+  .quiz-score.show { display: block; }
+  .quiz-score .score-emoji { font-size: 2.5rem; display: block; margin-bottom: 8px; }
+  @keyframes bounceIn {
+    0% { transform: scale(0.5); opacity: 0; }
+    70% { transform: scale(1.05); }
+    100% { transform: scale(1); opacity: 1; }
+  }
+
+  /* ===== Homework with visuals ===== */
+  .homework-list { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+  .homework-item {
+    display: flex; align-items: flex-start; gap: 16px;
+    background: linear-gradient(135deg, #fff3e0, #ffe0b2);
+    border-radius: 16px; padding: 16px 20px;
+    border-inline-start: 4px solid var(--orange);
+  }
+  .homework-icon {
+    width: 46px; height: 46px; flex-shrink: 0;
+    background: white; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.6rem;
+    box-shadow: 0 4px 10px rgba(255,167,38,0.3);
+    border: 2px solid var(--orange);
+  }
+  .homework-text {
+    color: var(--text-dark); font-size: 0.97rem;
+    font-weight: 500; padding-top: 8px;
+  }
+
+  /* ===== Next lessons ===== */
+  .next-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 16px; margin-top: 10px;
+  }
+  .next-card {
+    background: white;
+    border: 3px solid var(--green);
+    border-radius: 18px;
+    padding: 0; overflow: hidden;
+    transition: all 0.25s;
+    box-shadow: 0 4px 12px rgba(102,187,106,0.2);
+  }
+  .next-card:nth-child(2) { border-color: var(--blue); }
+  .next-card:nth-child(3) { border-color: var(--purple); }
+  .next-card:nth-child(4) { border-color: var(--pink); }
+  .next-card:nth-child(5) { border-color: var(--orange); }
+  .next-card:hover {
+    transform: translateY(-6px) rotate(-1deg);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+  }
+  .next-visual {
+    width: 100%; height: 90px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 2.8rem;
+    background-size: cover; background-position: center;
+  }
+  .next-body { padding: 14px 18px 18px; }
+  .next-num {
+    display: inline-block;
+    background: var(--green); color: white;
+    padding: 4px 12px; border-radius: 50px;
+    font-size: 0.72rem; font-weight: 800;
+    margin-bottom: 8px;
+  }
+  .next-card:nth-child(2) .next-num { background: var(--blue); }
+  .next-card:nth-child(3) .next-num { background: var(--purple); }
+  .next-card:nth-child(4) .next-num { background: var(--pink); }
+  .next-card:nth-child(5) .next-num { background: var(--orange); }
+  .next-name {
+    font-size: 1.05rem; font-weight: 800;
+    color: var(--text-dark); margin-bottom: 4px;
+  }
+  .next-desc { font-size: 0.86rem; color: var(--text-soft); }
+
+  /* ===== Teacher tip ===== */
+  .tip-box {
+    background: linear-gradient(135deg, #fff9c4, #fff176);
+    border-radius: 18px; padding: 22px 24px;
+    margin-top: 20px; border: 2px solid var(--yellow-dark);
+    position: relative;
+  }
+  .tip-box .tip-label {
+    display: inline-block;
+    background: var(--yellow-dark); color: white;
+    padding: 4px 14px; border-radius: 50px;
+    font-size: 0.72rem; font-weight: 800;
+    margin-bottom: 12px; letter-spacing: 1px;
+  }
+  .tip-box p { color: var(--text-dark); font-size: 0.96rem; margin: 0; font-weight: 500; }
+  .tip-box p + p { margin-top: 12px; }
+  .tip-box .example-q {
+    color: #5d4037; font-style: italic; font-weight: 600;
+    padding-inline-start: 14px;
+    border-inline-start: 3px solid var(--yellow-dark);
+    margin-top: 10px;
+  }
+
+  /* ===== Footer ===== */
+  footer {
+    text-align: center; padding: 40px 24px;
+    color: var(--text-soft); font-size: 0.9rem;
+    margin-top: 40px; font-weight: 500;
+  }
+  footer strong { color: var(--pink-dark); }
+
+  /* ===== Responsive ===== */
+  @media (max-width: 850px) {
+    .toolbar-nav {
+      display: none; position: absolute; top: 70px;
+      left: 0; right: 0; background: white;
+      flex-direction: column; padding: 12px 24px;
+      border-bottom: 2px solid var(--pink);
+      gap: 4px; align-items: stretch;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    .toolbar-nav.open { display: flex; }
+    .toolbar-nav a { padding: 12px 16px; text-align: center; }
+    .mobile-menu-btn { display: inline-block; }
+    .toolbar-brand .brand-text { display: none; }
+  }
+  @media (max-width: 600px) {
+    .intro-visual { grid-template-columns: 1fr; }
+    .section-banner { height: 110px; padding: 16px 20px; }
+    .section-banner .banner-title { font-size: 1.15rem; }
+    .section-banner .banner-icon { font-size: 1.5rem; padding: 4px 8px; }
+    .video-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 500px) {
+    .section-body { padding: 20px 18px 0; }
+    .section-title { font-size: 1.15rem; }
+    .ayah-text { font-size: 1.25rem; }
+    .ayah-item { grid-template-columns: 44px 1fr; padding: 14px 16px; gap: 12px; }
+    .ayah-thumb { width: 44px; height: 44px; font-size: 1.5rem; }
+    .section-num { width: 44px; height: 44px; font-size: 1.2rem; }
+    .hero-img { width: 130px; height: 130px; }
+    .video-card { padding: 14px; }
+    .video-card .video-icon { width: 44px; height: 44px; font-size: 1.5rem; }
+    .video-card .video-title { font-size: 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== Toolbar ===== -->
+<div class="top-toolbar">
+  <div class="toolbar-inner">
+    <a href="../../index.html" class="toolbar-brand">
+      <span class="brand-mark">ن</span>
+      <span class="brand-text">
+        <span class="en-only">Learning with Sarah</span>
+        <span class="ar-only">سارة للتعلّم</span>
+      </span>
+    </a>
+    <nav class="toolbar-nav" id="toolbarNav">
+      <a href="#videos"><span class="en-only">Videos</span><span class="ar-only">الفيديوهات</span></a>
+      <a href="#intro"><span class="en-only">Intro</span><span class="ar-only">تعارف</span></a>
+      <a href="#concepts"><span class="en-only">Concepts</span><span class="ar-only">المفاهيم</span></a>
+      <a href="#fatiha"><span class="en-only">Al-Fatiha</span><span class="ar-only">الفاتحة</span></a>
+      <a href="#quiz"><span class="en-only">Quiz</span><span class="ar-only">اختبار</span></a>
+      <a href="#homework"><span class="en-only">Homework</span><span class="ar-only">واجب</span></a>
+    </nav>
+    <div class="lang-toggle">
+      <button id="btnEn" class="active" onclick="setLang('en')">🇬🇧 EN</button>
+      <button id="btnAr" onclick="setLang('ar')">🇪🇬 ع</button>
+    </div>
+    <button class="mobile-menu-btn" onclick="toggleMenu()">☰</button>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- ===== Hero header with image ===== -->
+  <header class="hero-header">
+    <div class="hero-visual">
+      <svg class="hero-img" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#ffd54f"/>
+            <stop offset="100%" stop-color="#ffa726"/>
+          </linearGradient>
+          <linearGradient id="pageGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#ffffff"/>
+            <stop offset="100%" stop-color="#fff9c4"/>
+          </linearGradient>
+        </defs>
+        <circle cx="100" cy="100" r="95" fill="url(#bgGrad)"/>
+        <path d="M 40 75 Q 70 65 100 80 L 100 145 Q 70 130 40 140 Z" fill="url(#pageGrad)" stroke="#f9a825" stroke-width="2"/>
+        <path d="M 160 75 Q 130 65 100 80 L 100 145 Q 130 130 160 140 Z" fill="url(#pageGrad)" stroke="#f9a825" stroke-width="2"/>
+        <line x1="100" y1="80" x2="100" y2="145" stroke="#f9a825" stroke-width="3"/>
+        <line x1="50" y1="95" x2="90" y2="95" stroke="#d4a24c" stroke-width="2" opacity="0.7"/>
+        <line x1="50" y1="105" x2="85" y2="105" stroke="#d4a24c" stroke-width="2" opacity="0.7"/>
+        <line x1="50" y1="115" x2="88" y2="115" stroke="#d4a24c" stroke-width="2" opacity="0.7"/>
+        <line x1="110" y1="95" x2="150" y2="95" stroke="#d4a24c" stroke-width="2" opacity="0.7"/>
+        <line x1="110" y1="105" x2="145" y2="105" stroke="#d4a24c" stroke-width="2" opacity="0.7"/>
+        <line x1="110" y1="115" x2="148" y2="115" stroke="#d4a24c" stroke-width="2" opacity="0.7"/>
+        <polygon points="100,30 105,45 120,45 108,55 113,70 100,60 87,70 92,55 80,45 95,45" fill="#fff" opacity="0.9"/>
+      </svg>
+      <span class="hero-sticker">
+        <span class="en-only">📖 Tafsir</span>
+        <span class="ar-only">📖 تفسير</span>
+      </span>
+    </div>
+
+    <div class="brand-badge">
+      <span class="en-only">📖 Tafsir Surah Al-Fatiha</span>
+      <span class="ar-only">📖 تفسير سورة الفاتحة</span>
+    </div>
+    <h1>
+      <span class="en-only">Understanding <em class="font-ar">Surah Al-Fatiha</em></span>
+      <span class="ar-only">فهم <em class="font-ar">سورة الفاتحة</em></span>
+    </h1>
+    <p class="subtitle">
+      <span class="en-only">Watch the tafsir videos, explore the meanings, and test your knowledge.</span>
+      <span class="ar-only">شاهد فيديوهات التفسير، اكتشف المعاني، واختبر معرفتك.</span>
+    </p>
+  </header>
+
+  <!-- ===== Videos: Adults & Kids ===== -->
+  <section class="section videos-section" id="videos">
+    <div class="section-banner">
+      <div class="banner-title">
+        <span class="banner-icon">🎬</span>
+        <span>
+          <span class="en-only">Watch the Tafsir</span>
+          <span class="ar-only">شاهد التفسير</span>
+        </span>
+      </div>
+    </div>
+    <div class="section-body">
+      <div class="section-header">
+        <div class="section-num">🎥</div>
+        <div class="section-title">
+          <span class="en-only">Tafsir Videos</span>
+          <span class="ar-only">فيديوهات التفسير</span>
+          <span class="time">
+            <span class="en-only">Choose the version that suits you</span>
+            <span class="ar-only">اختار النسخة اللي تناسبك</span>
+          </span>
+        </div>
+      </div>
+
+      <div class="video-grid">
+        <!-- Adults Video -->
+        <div class="video-card adult">
+          <div class="video-head">
+            <div class="video-icon">👨‍🏫</div>
+            <div class="video-head-text">
+              <div class="video-title">
+                <span class="en-only">Adults Tafsir</span>
+                <span class="ar-only">تفسير للكبار</span>
+              </div>
+              <div class="video-subtitle">
+                <span class="en-only">In-depth explanation</span>
+                <span class="ar-only">شرح مفصل ومتعمق</span>
+              </div>
+            </div>
+          </div>
+          <div class="video-frame" id="adultVideoFrame"></div>
+        </div>
+
+        <!-- Kids Video -->
+        <div class="video-card kids">
+          <div class="video-head">
+            <div class="video-icon">🧒</div>
+            <div class="video-head-text">
+              <div class="video-title">
+                <span class="en-only">Kids Tafsir</span>
+                <span class="ar-only">تفسير للأطفال</span>
+              </div>
+              <div class="video-subtitle">
+                <span class="en-only">Fun and simple</span>
+                <span class="ar-only">ممتع وبسيط</span>
+              </div>
+            </div>
+          </div>
+          <div class="video-frame" id="kidsVideoFrame"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Section 1: Intro ===== -->
+  <section class="section" id="intro">
+    <div class="section-banner" style="background: linear-gradient(135deg, rgba(255,107,157,0.85), rgba(156,39,176,0.85)), url('https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=1200&q=80') center/cover;">
+      <div class="banner-title">
+        <span class="banner-icon">👋</span>
+        <span>
+          <span class="en-only">Getting to Know You</span>
+          <span class="ar-only">التعارف</span>
+        </span>
+      </div>
+    </div>
+    <div class="section-body">
+      <div class="section-header">
+        <div class="section-num">1</div>
+        <div class="section-title">
+          <span class="en-only">Let's chat!</span>
+          <span class="ar-only">يلا نتكلم!</span>
+          <span class="time">
+            <span class="en-only">⏱️ 5 minutes</span>
+            <span class="ar-only">⏱️ 5 دقائق</span>
+          </span>
+        </div>
+      </div>
+      <p>
+        <span class="en-only">Let's start with a few friendly questions. Answer in your own words — there are no wrong answers here!</span>
+        <span class="ar-only">يلا نبدأ ببعض الأسئلة الودية. جاوب بكلامك — مفيش إجابة غلط هنا!</span>
+      </p>
+
+      <div class="intro-visual">
+        <div class="intro-icon">
+          <span class="icon-emoji">💭</span>
+          <span class="icon-label">
+            <span class="en-only">Think</span>
+            <span class="ar-only">فكّر</span>
+          </span>
+        </div>
+        <div class="intro-icon">
+          <span class="icon-emoji">🗣️</span>
+          <span class="icon-label">
+            <span class="en-only">Share</span>
+            <span class="ar-only">شارك</span>
+          </span>
+        </div>
+        <div class="intro-icon">
+          <span class="icon-emoji">💡</span>
+          <span class="icon-label">
+            <span class="en-only">Discover</span>
+            <span class="ar-only">اكتشف</span>
+          </span>
+        </div>
+      </div>
+
+      <ul class="questions-list">
+        <li class="question-item">
+          <span class="question-icon">?</span>
+          <span class="question-text">
+            <span class="en-only">Do you enjoy reading the Quran?</span>
+            <span class="ar-only">هل بتستمتع بقراءة القرآن؟</span>
+          </span>
+        </li>
+        <li class="question-item">
+          <span class="question-icon">?</span>
+          <span class="question-text">
+            <span class="en-only">Have you studied Tafsir before?</span>
+            <span class="ar-only">هل درست التفسير قبل كده؟</span>
+          </span>
+        </li>
+        <li class="question-item">
+          <span class="question-icon">?</span>
+          <span class="question-text">
+            <span class="en-only">What do you know about the meaning of the Quran?</span>
+            <span class="ar-only">إيه اللي تعرفه عن معاني القرآن؟</span>
+          </span>
+        </li>
+        <li class="question-item">
+          <span class="question-icon">?</span>
+          <span class="question-text">
+            <span class="en-only">Do you have a favorite Surah?</span>
+            <span class="ar-only">عندك سورة مفضلة؟</span>
+          </span>
+        </li>
+        <li class="question-item">
+          <span class="question-icon">?</span>
+          <span class="question-text">
+            <span class="en-only">Why would you like to learn Tafsir?</span>
+            <span class="ar-only">ليه عايز تتعلم التفسير؟</span>
+          </span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== Section 2: Concepts ===== -->
+  <section class="section" id="concepts">
+    <div class="section-banner" style="background: linear-gradient(135deg, rgba(156,39,176,0.85), rgba(66,165,245,0.85)), url('https://images.unsplash.com/photo-1499750310159-5b4f1c1c1e2e?w=1200&q=80') center/cover;">
+      <div class="banner-title">
+        <span class="banner-icon">📖</span>
+        <span>
+          <span class="en-only">Key Concepts</span>
+          <span class="ar-only">مفاهيم أساسية</span>
+        </span>
+      </div>
+    </div>
+    <div class="section-body">
+      <div class="section-header">
+        <div class="section-num">2</div>
+        <div class="section-title">
+          <span class="en-only">What is Tafsir & Tadabbur?</span>
+          <span class="ar-only">ما هو التفسير والتدبر؟</span>
+          <span class="time">
+            <span class="en-only">⏱️ 5 minutes</span>
+            <span class="ar-only">⏱️ 5 دقائق</span>
+          </span>
+        </div>
+      </div>
+
+      <div class="def-grid">
+        <div class="def-card">
+          <div class="def-visual" style="background: linear-gradient(135deg, #ce93d8, #9c27b0);">
+            <span class="visual-emoji">🔍</span>
+          </div>
+          <div class="def-body">
+            <span class="def-label">
+              <span class="en-only">KEY TERM</span>
+              <span class="ar-only">مصطلح أساسي</span>
+            </span>
+            <h3>
+              <span class="en-only">Tafsir</span>
+              <span class="ar-only">التفسير</span>
+            </h3>
+            <span class="ar-term">التَّفْسِير</span>
+            <p>
+              <span class="en-only">Explaining the meanings of the Quranic verses and understanding what Allah wants us to learn from them.</span>
+              <span class="ar-only">توضيح معاني آيات القرآن الكريم وفهم ما ترشدنا إليه.</span>
+            </p>
+          </div>
+        </div>
+
+        <div class="def-card">
+          <div class="def-visual" style="background: linear-gradient(135deg, #64b5f6, #1976d2);">
+            <span class="visual-emoji">💭</span>
+          </div>
+          <div class="def-body">
+            <span class="def-label">
+              <span class="en-only">KEY TERM</span>
+              <span class="ar-only">مصطلح أساسي</span>
+            </span>
+            <h3>
+              <span class="en-only">Tadabbur</span>
+              <span class="ar-only">التدبر</span>
+            </h3>
+            <span class="ar-term">التَّدَبُّر</span>
+            <p>
+              <span class="en-only">Thinking deeply about the verses of the Quran and applying their lessons to our lives.</span>
+              <span class="ar-only">التأمل في آيات القرآن والتفكير في معانيها والعمل بما نتعلمه منها.</span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Section 3: Al-Fatiha ===== -->
+  <section class="section" id="fatiha">
+    <div class="section-banner" style="background: linear-gradient(135deg, rgba(66,165,245,0.85), rgba(25,118,210,0.85)), url('https://images.unsplash.com/photo-1609599006353-e629aaabfeae?w=1200&q=80') center/cover;">
+      <div class="banner-title">
+        <span class="banner-icon">🕌</span>
+        <span>
+          <span class="en-only">Surah Al-Fatiha</span>
+          <span class="ar-only">سورة الفاتحة</span>
+        </span>
+      </div>
+    </div>
+    <div class="section-body">
+      <div class="section-header">
+        <div class="section-num">3</div>
+        <div class="section-title">
+          <span class="en-only">Ayah by Ayah</span>
+          <span class="ar-only">آية بآية</span>
+          <span class="time">
+            <span class="en-only">⏱️ 15 minutes</span>
+            <span class="ar-only">⏱️ 15 دقيقة</span>
+          </span>
+        </div>
+      </div>
+      <p>
+        <span class="en-only">Surah Al-Fatiha is short, recited in every prayer, and full of meaning. Let's go through it ayah by ayah.</span>
+        <span class="ar-only">سورة الفاتحة قصيرة، بتتقرأ في كل صلاة، ومليانة معاني. يلا نمشي فيها آية آية.</span>
+      </p>
+
+      <div class="ayah-list">
+
+        <div class="ayah-item">
+          <div class="ayah-thumb">🌙</div>
+          <div class="ayah-content">
+            <div class="ayah-top">
+              <span class="ayah-num">1</span>
+              <span class="ayah-text">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</span>
+            </div>
+            <div class="ayah-meaning">
+              <span class="meaning-label">
+                <span class="en-only">MEANING</span>
+                <span class="ar-only">المعنى</span>
+              </span>
+              <span class="en-only">We begin our actions in the name of Allah, seeking His help — He is the Most Merciful, the Most Compassionate.</span>
+              <span class="ar-only">نبدأ أعمالنا باسم الله ونستعين به، وهو الرحمن الرحيم.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="ayah-item">
+          <div class="ayah-thumb">🙏</div>
+          <div class="ayah-content">
+            <div class="ayah-top">
+              <span class="ayah-num">2</span>
+              <span class="ayah-text">الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ</span>
+            </div>
+            <div class="ayah-meaning">
+              <span class="meaning-label">
+                <span class="en-only">MEANING</span>
+                <span class="ar-only">المعنى</span>
+              </span>
+              <span class="en-only">All praise and thanks belong to Allah — the Lord, Creator, and Sustainer of all worlds.</span>
+              <span class="ar-only">كل الحمد والشكر لله، فهو خالق كل شيء ومدبره.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="ayah-item">
+          <div class="ayah-thumb">💚</div>
+          <div class="ayah-content">
+            <div class="ayah-top">
+              <span class="ayah-num">3</span>
+              <span class="ayah-text">الرَّحْمَٰنِ الرَّحِيمِ</span>
+            </div>
+            <div class="ayah-meaning">
+              <span class="meaning-label">
+                <span class="en-only">MEANING</span>
+                <span class="ar-only">المعنى</span>
+              </span>
+              <span class="en-only">Allah's mercy is vast, and His compassion embraces all of His creation.</span>
+              <span class="ar-only">الله واسع الرحمة، ورحمته تشمل خلقه.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="ayah-item">
+          <div class="ayah-thumb">⚖️</div>
+          <div class="ayah-content">
+            <div class="ayah-top">
+              <span class="ayah-num">4</span>
+              <span class="ayah-text">مَالِكِ يَوْمِ الدِّينِ</span>
+            </div>
+            <div class="ayah-meaning">
+              <span class="meaning-label">
+                <span class="en-only">MEANING</span>
+                <span class="ar-only">المعنى</span>
+              </span>
+              <span class="en-only">Allah is the Master of the Day of Judgment, when people will be held accountable for their deeds.</span>
+              <span class="ar-only">الله هو مالك يوم القيامة، حيث يحاسب الناس على أعمالهم.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="ayah-item">
+          <div class="ayah-thumb">🤲</div>
+          <div class="ayah-content">
+            <div class="ayah-top">
+              <span class="ayah-num">5</span>
+              <span class="ayah-text">إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ</span>
+            </div>
+            <div class="ayah-meaning">
+              <span class="meaning-label">
+                <span class="en-only">MEANING</span>
+                <span class="ar-only">المعنى</span>
+              </span>
+              <span class="en-only">We worship Allah alone, and we ask Him alone for help.</span>
+              <span class="ar-only">نعبد الله وحده ونطلب منه العون.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="ayah-item">
+          <div class="ayah-thumb">🛤️</div>
+          <div class="ayah-content">
+            <div class="ayah-top">
+              <span class="ayah-num">6</span>
+              <span class="ayah-text">اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ</span>
+            </div>
+            <div class="ayah-meaning">
+              <span class="meaning-label">
+                <span class="en-only">MEANING</span>
+                <span class="ar-only">المعنى</span>
+              </span>
+              <span class="en-only">We ask Allah to guide us to the straight path of truth and goodness.</span>
+              <span class="ar-only">نسأل الله أن يرشدنا إلى طريق الحق والخير.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="ayah-item">
+          <div class="ayah-thumb">⭐</div>
+          <div class="ayah-content">
+            <div class="ayah-top">
+              <span class="ayah-num">7</span>
+              <span class="ayah-text">صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ</span>
+            </div>
+            <div class="ayah-meaning">
+              <span class="meaning-label">
+                <span class="en-only">MEANING</span>
+                <span class="ar-only">المعنى</span>
+              </span>
+              <span class="en-only">The path of the prophets and righteous people on whom Allah has bestowed His blessings.</span>
+              <span class="ar-only">طريق الأنبياء والصالحين الذين أنعم الله عليهم.</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Section 4: Quiz ===== -->
+  <section class="section" id="quiz">
+    <div class="section-banner" style="background: linear-gradient(135deg, rgba(38,198,218,0.9), rgba(0,105,92,0.9)), url('https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=1200&q=80') center/cover;">
+      <div class="banner-title">
+        <span class="banner-icon">🎯</span>
+        <span>
+          <span class="en-only">Interactive Quiz</span>
+          <span class="ar-only">اختبار تفاعلي</span>
+        </span>
+      </div>
+    </div>
+    <div class="section-body">
+      <div class="section-header">
+        <div class="section-num">4</div>
+        <div class="section-title">
+          <span class="en-only">Test your knowledge</span>
+          <span class="ar-only">اختبر معرفتك</span>
+          <span class="time">
+            <span class="en-only">⏱️ 5 minutes</span>
+            <span class="ar-only">⏱️ 5 دقائق</span>
+          </span>
+        </div>
+      </div>
+      <p>
+        <span class="en-only">Tap the correct answer for each question. Your score will appear at the end.</span>
+        <span class="ar-only">دوس على الإجابة الصح لكل سؤال. نتيجتك هتظهر في الآخر.</span>
+      </p>
+
+      <div class="quiz-list" id="quizContainer"></div>
+      <div class="quiz-score" id="quizScore"></div>
+    </div>
+  </section>
+
+  <!-- ===== Section 5: Homework ===== -->
+  <section class="section" id="homework">
+    <div class="section-banner" style="background: linear-gradient(135deg, rgba(255,167,38,0.9), rgba(239,83,80,0.9)), url('https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=1200&q=80') center/cover;">
+      <div class="banner-title">
+        <span class="banner-icon">📝</span>
+        <span>
+          <span class="en-only">Homework</span>
+          <span class="ar-only">الواجب</span>
+        </span>
+      </div>
+    </div>
+    <div class="section-body">
+      <div class="section-header">
+        <div class="section-num">5</div>
+        <div class="section-title">
+          <span class="en-only">Your mission</span>
+          <span class="ar-only">مهمتك</span>
+        </div>
+      </div>
+      <ul class="homework-list">
+        <li class="homework-item">
+          <div class="homework-icon">📖</div>
+          <span class="homework-text">
+            <span class="en-only">Read Surah Al-Fatiha with understanding of its meanings.</span>
+            <span class="ar-only">اقرأ سورة الفاتحة مع فهم معانيها.</span>
+          </span>
+        </li>
+        <li class="homework-item">
+          <div class="homework-icon">⭐</div>
+          <span class="homework-text">
+            <span class="en-only">Pick one ayah you liked most and tell us why.</span>
+            <span class="ar-only">اختار آية عجبتك أكتر وقولنا ليه.</span>
+          </span>
+        </li>
+        <li class="homework-item">
+          <div class="homework-icon">🙏</div>
+          <span class="homework-text">
+            <span class="en-only">Mention three things you thank and praise Allah for.</span>
+            <span class="ar-only">اذكر 3 حاجات بتحمد ربنا عليها.</span>
+          </span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== Section 6: Next Lessons ===== -->
+  <section class="section" id="next">
+    <div class="section-banner" style="background: linear-gradient(135deg, rgba(102,187,106,0.9), rgba(46,125,50,0.9)), url('https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=1200&q=80') center/cover;">
+      <div class="banner-title">
+        <span class="banner-icon">🚀</span>
+        <span>
+          <span class="en-only">What's Next?</span>
+          <span class="ar-only">الحصص القادمة</span>
+        </span>
+      </div>
+    </div>
+    <div class="section-body">
+      <div class="section-header">
+        <div class="section-num">6</div>
+        <div class="section-title">
+          <span class="en-only">Coming up next</span>
+          <span class="ar-only">قادم</span>
+        </div>
+      </div>
+      <p>
+        <span class="en-only">Here's the plan for upcoming lessons — we build up step by step.</span>
+        <span class="ar-only">ده مخطط الحصص القادمة — بنبني خطوة بخطوة.</span>
+      </p>
+
+      <div class="next-grid">
+        <div class="next-card">
+          <div class="next-visual" style="background: linear-gradient(135deg, #e8f5e9, #c8e6c9);">☝️</div>
+          <div class="next-body">
+            <span class="next-num">
+              <span class="en-only">LESSON 2</span>
+              <span class="ar-only">الحصة 2</span>
+            </span>
+            <div class="next-name">
+              <span class="en-only">Surah Al-Ikhlas</span>
+              <span class="ar-only">سورة الإخلاص</span>
+            </div>
+            <div class="next-desc">
+              <span class="en-only">The oneness of Allah and His attributes.</span>
+              <span class="ar-only">توحيد الله وصفاته.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="next-card">
+          <div class="next-visual" style="background: linear-gradient(135deg, #e3f2fd, #bbdefb);">🌅</div>
+          <div class="next-body">
+            <span class="next-num">
+              <span class="en-only">LESSON 3</span>
+              <span class="ar-only">الحصة 3</span>
+            </span>
+            <div class="next-name">
+              <span class="en-only">Surah Al-Falaq</span>
+              <span class="ar-only">سورة الفلق</span>
+            </div>
+            <div class="next-desc">
+              <span class="en-only">Seeking refuge with Allah from evil.</span>
+              <span class="ar-only">الاستعاذة بالله من الشرور.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="next-card">
+          <div class="next-visual" style="background: linear-gradient(135deg, #f3e5f5, #e1bee7);">👥</div>
+          <div class="next-body">
+            <span class="next-num">
+              <span class="en-only">LESSON 4</span>
+              <span class="ar-only">الحصة 4</span>
+            </span>
+            <div class="next-name">
+              <span class="en-only">Surah An-Nas</span>
+              <span class="ar-only">سورة الناس</span>
+            </div>
+            <div class="next-desc">
+              <span class="en-only">Protection from the whispers of Shaytan.</span>
+              <span class="ar-only">الاستعاذة من وساوس الشيطان.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="next-card">
+          <div class="next-visual" style="background: linear-gradient(135deg, #fff3e0, #ffe0b2);">⏰</div>
+          <div class="next-body">
+            <span class="next-num">
+              <span class="en-only">LESSON 5</span>
+              <span class="ar-only">الحصة 5</span>
+            </span>
+            <div class="next-name">
+              <span class="en-only">Surah Al-Asr</span>
+              <span class="ar-only">سورة العصر</span>
+            </div>
+            <div class="next-desc">
+              <span class="en-only">The value of time, faith, and good deeds.</span>
+              <span class="ar-only">قيمة الوقت والإيمان والعمل الصالح.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="next-card">
+          <div class="next-visual" style="background: linear-gradient(135deg, #fff9c4, #fff176);">🤝</div>
+          <div class="next-body">
+            <span class="next-num">
+              <span class="en-only">LESSON 6</span>
+              <span class="ar-only">الحصة 6</span>
+            </span>
+            <div class="next-name">
+              <span class="en-only">Surah Al-Ma'un</span>
+              <span class="ar-only">سورة الماعون</span>
+            </div>
+            <div class="next-desc">
+              <span class="en-only">Mercy, helping others, and sincerity.</span>
+              <span class="ar-only">الرحمة ومساعدة الآخرين والإخلاص.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tip-box">
+        <span class="tip-label">
+          <span class="en-only">💡 TEACHER TIP</span>
+          <span class="ar-only">💡 نصيحة للمعلم</span>
+        </span>
+        <p>
+          <span class="en-only">Don't just explain words — help the child think, connect, and apply. After explaining <em>Iyyaka Na'budu</em>, ask:</span>
+          <span class="ar-only">ماتخليش الحصة مجرد شرح كلمات — خليه يفكر ويستنتج ويربط الآيات بحياته. بعد تفسير <em>إِيَّاكَ نَعْبُدُ</em>، اسأله:</span>
+        </p>
+        <p class="example-q">
+          <span class="en-only">"When do you need Allah's help? Can you ask Him during an exam? How do you show trust in Him?"</span>
+          <span class="ar-only">"امتى بتحتاج عون ربنا؟ تقدر تطلبه وقت الامتحان؟ إزاي بتوري إنك واثق فيه؟"</span>
+        </p>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- ===== Footer ===== -->
+<footer>
+  <p>© <span id="year"></span> — <span class="en-only">Learning with Sarah</span><span class="ar-only">سارة للتعلّم</span></p>
+  <p style="margin-top: 6px;">Quran • Arabic • Islamic Studies</p>
+</footer>
+
+<script>
+/* ============================================================
+   VIDEO DATA — EDIT THESE WITH REAL YOUTUBE EMBED LINKS
+   ============================================================
+   English mode → adult.en + kids.en
+   Arabic mode  → adult.ar + kids.ar
+   
+   Format: https://www.youtube.com/embed/VIDEO_ID
+   Leave "" to show "Video coming soon"
+   ============================================================ */
+const videoData = {
+  adult: {
+    en: "",   // ← Adults Tafsir — English video
+    ar: ""    // ← Adults Tafsir — Arabic video
+  },
+  kids: {
+    en: "https://www.youtube.com/embed/Cr_rRRstbjQ",   // ← Kids Tafsir — English video
+    ar: "https://www.youtube.com/embed/bTvSIZofqaY"    // ← Kids Tafsir — Arabic video
+  }
+};
+
+/* ============================================================
+   LANGUAGE TOGGLE
+   ============================================================ */
+let currentLang = 'en';
+function setLang(lang) {
+  currentLang = lang;
+  const html = document.getElementById('htmlRoot');
+  html.lang = lang;
+  html.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  document.getElementById('btnEn').classList.toggle('active', lang === 'en');
+  document.getElementById('btnAr').classList.toggle('active', lang === 'ar');
+  try { localStorage.setItem('preferredLangTafsir', lang); } catch(e) {}
+  
+  // Re-render videos in the new language + quiz
+  renderVideos();
+  renderQuiz();
+}
+
+try {
+  const saved = localStorage.getItem('preferredLangTafsir');
+  if (saved === 'ar' || saved === 'en') setLang(saved);
+} catch(e) {}
+
+/* ============================================================
+   MOBILE MENU
+   ============================================================ */
+function toggleMenu() {
+  document.getElementById('toolbarNav').classList.toggle('open');
+}
+document.querySelectorAll('.toolbar-nav a').forEach(link => {
+  link.addEventListener('click', () => document.getElementById('toolbarNav').classList.remove('open'));
+});
+
+/* ============================================================
+   VIDEOS RENDERING
+   ============================================================ */
+function renderVideos() {
+  // Adults video in the current language
+  renderVideoFrame(
+    'adultVideoFrame',
+    videoData.adult[currentLang],
+    currentLang === 'ar' 
+      ? '🎬 فيديو التفسير للكبار غير متوفر بهذه اللغة بعد' 
+      : '🎬 Adults Tafsir video not available in this language yet'
+  );
+
+  // Kids video in the current language
+  renderVideoFrame(
+    'kidsVideoFrame',
+    videoData.kids[currentLang],
+    currentLang === 'ar' 
+      ? '🎬 فيديو التفسير للأطفال غير متوفر بهذه اللغة بعد' 
+      : '🎬 Kids Tafsir video not available in this language yet'
+  );
+}
+
+function renderVideoFrame(frameId, url, placeholderText) {
+  const frame = document.getElementById(frameId);
+  if (!frame) return;
+  
+  if (!url || url.trim() === "") {
+    frame.innerHTML = placeholderText;
+    frame.classList.add('placeholder');
+  } else {
+    frame.classList.remove('placeholder');
+    frame.innerHTML = `<iframe src="${url}" allowfullscreen allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>`;
+  }
+}
+
+/* ============================================================
+   QUIZ DATA
+   ============================================================ */
+const quizData = [
+  { q: { en: "What does 'Alhamdulillah' mean?", ar: "إيه معنى 'الحمد لله'؟" },
+    options: [
+      { en: "All praise and thanks belong to Allah", ar: "كل الحمد والشكر لله", correct: true },
+      { en: "We begin in the name of Allah", ar: "نبدأ باسم الله", correct: false },
+      { en: "Allah is the Master of the Day of Judgment", ar: "الله مالك يوم الدين", correct: false }
+    ]},
+  { q: { en: "Why do we say Bismillah before starting something?", ar: "ليه بنقول بسم الله قبل ما نبدأ أي حاجة؟" },
+    options: [
+      { en: "To ask Allah for help and blessings", ar: "عشان نطلب عون الله وبركته", correct: true },
+      { en: "Because it's a habit", ar: "لأنها عادة بس", correct: false },
+      { en: "To finish quickly", ar: "عشان نخلص بسرعة", correct: false }
+    ]},
+  { q: { en: "Who is the Lord of all worlds?", ar: "مين رب العالمين؟" },
+    options: [
+      { en: "Allah alone", ar: "الله وحده", correct: true },
+      { en: "The prophets", ar: "الأنبياء", correct: false },
+      { en: "The angels", ar: "الملائكة", correct: false }
+    ]},
+  { q: { en: "What does 'Iyyaka Na'budu' mean?", ar: "إيه معنى 'إياك نعبد'؟" },
+    options: [
+      { en: "You alone we worship", ar: "نعبدك وحدك", correct: true },
+      { en: "You alone we thank", ar: "بنشكرك وحدك", correct: false },
+      { en: "You alone we fear", ar: "بنخاف منك وحدك", correct: false }
+    ]},
+  { q: { en: "Why do we ask Allah to guide us to the straight path?", ar: "ليه بنطلب من ربنا يهدينا للصراط المستقيم؟" },
+    options: [
+      { en: "Because we need His guidance every day", ar: "لأننا محتاجين هدايته كل يوم", correct: true },
+      { en: "Only on special days", ar: "بس في أيام معينة", correct: false },
+      { en: "Because it's part of the prayer", ar: "لأنها جزء من الصلاة", correct: false }
+    ]},
+  { q: { en: "What is one lesson you learned from Surah Al-Fatiha?", ar: "إيه درس اتعلمته من سورة الفاتحة؟" },
+    options: [
+      { en: "We worship Allah alone and seek His help", ar: "نعبد الله وحده ونطلب عونه", correct: true },
+      { en: "Surah Al-Fatiha is only for Fridays", ar: "سورة الفاتحة بس يوم الجمعة", correct: false },
+      { en: "It's only for adults", ar: "هي للكبار بس", correct: false }
+    ]}
+];
+
+let quizState = { answered: 0, correct: 0 };
+
+function renderQuiz() {
+  const container = document.getElementById('quizContainer');
+  if (!container) return;
+  container.innerHTML = '';
+  quizState = { answered: 0, correct: 0 };
+
+  quizData.forEach((item, idx) => {
+    const wrap = document.createElement('div');
+    wrap.className = 'quiz-item';
+
+    const qDiv = document.createElement('div');
+    qDiv.className = 'quiz-question';
+    qDiv.innerHTML = `<span class="quiz-question-num">${idx + 1}</span><span>${item.q[currentLang]}</span>`;
+    wrap.appendChild(qDiv);
+
+    const optWrap = document.createElement('div');
+    optWrap.className = 'quiz-options';
+
+    item.options.forEach((opt, i) => {
+      const btn = document.createElement('button');
+      btn.className = 'quiz-option';
+      btn.innerHTML = `<span class="opt-letter">${String.fromCharCode(65 + i)}</span><span>${opt[currentLang]}</span>`;
+      btn.onclick = () => handleQuizAnswer(wrap, btn, opt, optWrap, idx);
+      optWrap.appendChild(btn);
+    });
+
+    wrap.appendChild(optWrap);
+
+    const fb = document.createElement('div');
+    fb.className = 'quiz-feedback';
+    wrap.appendChild(fb);
+
+    container.appendChild(wrap);
+  });
+
+  document.getElementById('quizScore').classList.remove('show');
+}
+
+function handleQuizAnswer(wrap, btn, opt, optWrap, itemIdx) {
+  if (wrap.dataset.answered === '1') return;
+  wrap.dataset.answered = '1';
+
+  const buttons = optWrap.querySelectorAll('.quiz-option');
+  buttons.forEach(b => b.classList.add('disabled'));
+
+  const fb = wrap.querySelector('.quiz-feedback');
+  quizState.answered++;
+
+  if (opt.correct) {
+    btn.classList.add('correct');
+    quizState.correct++;
+    fb.classList.add('show', 'ok');
+    fb.textContent = currentLang === 'ar' ? '✓ إجابة صحيحة!' : '✓ Correct!';
+  } else {
+    btn.classList.add('wrong');
+    const correctOptIdx = quizData[itemIdx].options.findIndex(o => o.correct);
+    buttons[correctOptIdx].classList.add('correct');
+    fb.classList.add('show', 'no');
+    fb.textContent = currentLang === 'ar' ? '✗ حاول تاني في المرة الجاية' : '✗ Better luck next time';
+  }
+
+  if (quizState.answered === quizData.length) {
+    const scoreEl = document.getElementById('quizScore');
+    scoreEl.innerHTML = `<span class="score-emoji">🎉</span>${currentLang === 'ar'
+      ? `نتيجتك: ${quizState.correct} من ${quizData.length}`
+      : `Your score: ${quizState.correct} out of ${quizData.length}`}`;
+    scoreEl.classList.add('show');
+  }
+}
+
+/* ============================================================
+   INIT
+   ============================================================ */
+document.getElementById('year').textContent = new Date().getFullYear();
+renderVideos();
+renderQuiz();
+</script>
+
+</body>
+</html>
