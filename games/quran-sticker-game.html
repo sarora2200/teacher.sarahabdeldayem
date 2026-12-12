@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>✨ recite & collect hasanat — al-mutaffifin ✨</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            user-select: none;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(145deg, #e2f0e6 0%, #d1e6dd 100%);
+            font-family: 'Segoe UI', 'Quicksand', system-ui, -apple-system, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            margin: 0;
+        }
+
+        .game-wrapper {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(6px);
+            border-radius: 3.5rem;
+            padding: 2rem 2.5rem 2.5rem 2.5rem;
+            box-shadow: 0 20px 30px rgba(100, 130, 110, 0.2),
+                        0 4px 12px rgba(0, 0, 0, 0.05),
+                        inset 0 2px 4px rgba(255, 255, 255, 0.8);
+            max-width: 800px;
+            width: 100%;
+        }
+
+        /* header area */
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+            gap: 0.7rem;
+        }
+
+        .title {
+            font-size: 1.9rem;
+            font-weight: 700;
+            color: #2d5a3b;
+            letter-spacing: -0.5px;
+            text-shadow: 0 2px 5px rgba(255, 255, 255, 0.8);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .title span {
+            background: #d4f0d8;
+            padding: 0.2rem 1rem;
+            border-radius: 100px;
+            font-size: 1.2rem;
+            color: #2a6b48;
+            box-shadow: inset 0 1px 4px #e3ffe7, 0 3px 0 #8fb89b;
+        }
+
+        .sticker-counter {
+            background: #ecf7ef;
+            border-radius: 100px;
+            padding: 0.7rem 1.4rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 600;
+            color: #2e6b4a;
+            box-shadow: 0 4px 0 #b7d4c0, 0 8px 12px rgba(80, 120, 100, 0.15);
+        }
+
+        .sticker-counter span {
+            font-size: 2rem;
+            line-height: 1;
+        }
+
+        #stickerCount {
+            font-size: 1.9rem;
+            font-weight: 800;
+            color: #1f8a4c;
+            min-width: 2.2rem;
+            text-align: center;
+        }
+
+        /* girl character */
+        .girl-area {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0.5rem 0 1.2rem 0;
+            position: relative;
+        }
+
+        .girl {
+            font-size: 7rem;
+            line-height: 1;
+            filter: drop-shadow(0 10px 12px rgba(80, 110, 90, 0.25));
+            transition: transform 0.2s ease;
+        }
+
+        .girl.perfect {
+            animation: bounce 0.5s ease 2;
+        }
+
+        @keyframes bounce {
+            0% { transform: scale(1); }
+            40% { transform: scale(1.25) rotate(-3deg); }
+            70% { transform: scale(0.95) rotate(2deg); }
+            100% { transform: scale(1); }
+        }
+
+        .speech-bubble {
+            background: white;
+            border-radius: 50px;
+            padding: 0.9rem 1.8rem;
+            margin-left: 1rem;
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: #2d5a3b;
+            box-shadow: 0 6px 0 #c6e0ce, 0 12px 18px rgba(80, 120, 100, 0.15);
+            max-width: 260px;
+            position: relative;
+            transition: background 0.2s;
+            word-break: break-word;
+            text-align: center;
+        }
+
+        .speech-bubble:before {
+            content: '';
+            position: absolute;
+            left: -12px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 0;
+            height: 0;
+            border-top: 12px solid transparent;
+            border-bottom: 12px solid transparent;
+            border-right: 15px solid white;
+            filter: drop-shadow(-2px 0 2px rgba(150, 190, 170, 0.1));
+        }
+
+        /* recitation panel */
+        .recite-box {
+            background: #f8fdf9;
+            border-radius: 2.5rem;
+            padding: 1.8rem 1.8rem 1.8rem 1.8rem;
+            box-shadow: inset 0 0 0 2px #e2f5e8, inset 0 0 0 4px #fff,
+                        0 12px 18px -8px rgba(80, 120, 100, 0.2);
+            margin-bottom: 1.2rem;
+        }
+
+        .prompt {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #2f7a4f;
+            margin-bottom: 0.8rem;
+            text-align: center;
+            letter-spacing: 0.3px;
+        }
+
+        .question-verse {
+            background: #e1f2e6;
+            padding: 1.5rem 1.2rem;
+            border-radius: 2rem;
+            font-size: 1.7rem;
+            font-weight: 700;
+            color: #183b27;
+            text-align: center;
+            word-break: break-word;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+            box-shadow: inset 0 2px 8px rgba(60, 100, 80, 0.1);
+            border: 1px solid #c2dfcc;
+            font-family: 'Amiri', 'Traditional Arabic', 'Segoe UI', serif;
+            direction: rtl;
+        }
+
+        .question-verse .verse-ref {
+            font-size: 1rem;
+            color: #4a7a5c;
+            font-family: 'Segoe UI', sans-serif;
+            direction: ltr;
+            display: block;
+            margin-top: 0.5rem;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+            margin: 0.5rem 0 1rem 0;
+        }
+
+        .option-btn {
+            border: none;
+            background: #f0f9f2;
+            padding: 1rem 1.4rem;
+            border-radius: 2rem;
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: #1a3d2a;
+            cursor: pointer;
+            box-shadow: 0 4px 0 #b7d4c0, 0 6px 12px rgba(80, 120, 100, 0.1);
+            transition: all 0.06s linear;
+            font-family: 'Amiri', 'Traditional Arabic', 'Segoe UI', serif;
+            direction: rtl;
+            text-align: center;
+            line-height: 1.6;
+            word-break: break-word;
+            width: 100%;
+        }
+
+        .option-btn:hover {
+            background: #e1f2e6;
+        }
+
+        .option-btn:active {
+            transform: translateY(4px);
+            box-shadow: 0 0 0 #b7d4c0, 0 4px 8px rgba(80, 120, 100, 0.1);
+        }
+
+        .option-btn.correct {
+            background: #a8d9b8;
+            box-shadow: 0 4px 0 #6f9e80, 0 6px 12px rgba(60, 100, 80, 0.2);
+            animation: pulseCorrect 0.4s ease;
+        }
+
+        .option-btn.wrong {
+            background: #f5d0d0;
+            box-shadow: 0 4px 0 #c49090, 0 6px 12px rgba(160, 80, 80, 0.15);
+            animation: shakeWrong 0.3s ease;
+        }
+
+        @keyframes pulseCorrect {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes shakeWrong {
+            0% { transform: translateX(0); }
+            25% { transform: translateX(5px); }
+            50% { transform: translateX(-5px); }
+            75% { transform: translateX(3px); }
+            100% { transform: translateX(0); }
+        }
+
+        .option-btn:disabled {
+            pointer-events: none;
+            opacity: 0.7;
+        }
+
+        .option-btn.correct:disabled {
+            opacity: 1;
+            background: #a8d9b8;
+        }
+
+        .option-btn.wrong:disabled {
+            opacity: 0.6;
+        }
+
+        .input-area {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .input-row {
+            display: flex;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .btn {
+            border: none;
+            background: #a8d9b8;
+            padding: 1rem 2rem;
+            border-radius: 100px;
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #173b27;
+            box-shadow: 0 6px 0 #6f9e80, 0 8px 16px rgba(60, 100, 80, 0.2);
+            cursor: pointer;
+            transition: all 0.06s linear;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            font-family: inherit;
+            letter-spacing: 0.3px;
+            white-space: nowrap;
+        }
+
+        .btn:active {
+            transform: translateY(5px);
+            box-shadow: 0 1px 0 #6f9e80, 0 6px 12px rgba(60, 100, 80, 0.2);
+        }
+
+        .btn.secondary {
+            background: #c2daca;
+            box-shadow: 0 6px 0 #8eaa98, 0 8px 16px rgba(60, 100, 80, 0.15);
+            color: #1b3325;
+        }
+
+        .btn.secondary:active {
+            box-shadow: 0 1px 0 #8eaa98, 0 6px 12px rgba(60, 100, 80, 0.15);
+        }
+
+        .btn:disabled {
+            opacity: 0.55;
+            transform: translateY(3px);
+            box-shadow: 0 3px 0 #7f9e8a, 0 6px 12px rgba(60, 100, 80, 0.1);
+            pointer-events: none;
+        }
+
+        /* sticker shelf */
+        .sticker-shelf {
+            background: #f2fbf5;
+            border-radius: 3rem;
+            padding: 1.5rem 1.2rem;
+            margin-top: 1rem;
+            box-shadow: inset 0 0 0 2px #fff, inset 0 0 0 4px #d8f0e0,
+                        0 10px 18px -8px #9ab8a6;
+        }
+
+        .shelf-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #2f6d4a;
+            margin-bottom: 1rem;
+            padding-left: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .sticker-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+            min-height: 4rem;
+            padding: 0.2rem;
+        }
+
+        .sticker-item {
+            font-size: 2.4rem;
+            line-height: 1;
+            filter: drop-shadow(0 4px 6px rgba(80, 130, 100, 0.3));
+            animation: popIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            display: inline-block;
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .empty-sticker-msg {
+            color: #8fb89b;
+            font-size: 1.2rem;
+            font-weight: 500;
+            font-style: italic;
+            padding: 0.8rem;
+            opacity: 0.8;
+        }
+
+        /* feedback message */
+        .feedback {
+            text-align: center;
+            font-size: 1.2rem;
+            font-weight: 600;
+            min-height: 2.5rem;
+            color: #2f7a4f;
+            margin: 0.5rem 0 0.2rem;
+            transition: 0.1s;
+        }
+
+        .perfect-msg {
+            color: #1f8a4c;
+            font-size: 1.5rem;
+            font-weight: 800;
+            text-shadow: 0 2px 6px rgba(180, 230, 200, 0.9);
+        }
+
+        /* responsive */
+        @media (max-width: 550px) {
+            .game-wrapper {
+                padding: 1.3rem;
+            }
+            .title {
+                font-size: 1.4rem;
+            }
+            .girl {
+                font-size: 5rem;
+            }
+            .speech-bubble {
+                font-size: 1rem;
+                padding: 0.7rem 1.2rem;
+                max-width: 160px;
+            }
+            .question-verse {
+                font-size: 1.3rem;
+            }
+            .option-btn {
+                font-size: 1.1rem;
+                padding: 0.8rem 1rem;
+            }
+            .btn {
+                padding: 0.8rem 1.2rem;
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="game-wrapper">
+        <!-- header -->
+        <div class="header">
+            <div class="title">
+                🕌 recite <span>al-mutaffifin</span>
+            </div>
+            <div class="sticker-counter">
+                <span>🌙</span>
+                <span id="stickerCount">0</span>
+            </div>
+        </div>
+
+        <!-- girl + speech -->
+        <div class="girl-area">
+            <div class="girl" id="girlEmoji">🧕</div>
+            <div class="speech-bubble" id="speechBubble">
+                what comes next?
+            </div>
+        </div>
+
+        <!-- recitation panel -->
+        <div class="recite-box">
+            <div class="prompt">📖 which ayah follows?</div>
+            <div class="question-verse" id="questionVerse">
+                <!-- filled by JS -->
+            </div>
+
+            <div class="options" id="optionsContainer">
+                <!-- filled by JS -->
+            </div>
+
+            <div class="input-area">
+                <div class="input-row">
+                    <button class="btn secondary" id="newTextBtn">🔄 new question</button>
+                    <button class="btn secondary" id="resetBtn">🧹 reset hasanat</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="feedback" id="feedbackMsg"></div>
+
+        <!-- sticker collection -->
+        <div class="sticker-shelf">
+            <div class="shelf-title">
+                <span>🏆</span> your hasanat collection
+            </div>
+            <div class="sticker-grid" id="stickerGrid">
+                <span class="empty-sticker-msg">✨ no hasanat yet – answer perfectly! ✨</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            // ---------- stickers (hasanat rewards) ----------
+            const STICKER_EMOJIS = ['🌙', '⭐', '🕌', '📖', '🤲', '💚', '🌿', '✨', '🌟', '🕋', '🪷', '🕊️', '💎', '🌸', '🍃', '🪄', '💖', '🧿', '🌺'];
+
+            // ---------- Surah Al-Mutaffifin ayahs (1-36) ----------
+            // Each entry: { text: "arabic verse", ref: "83:1" }
+            const AYAHS = [
+                { text: "وَيْلٌ لِّلْمُطَفِّفِينَ", ref: "83:1" },
+                { text: "الَّذِينَ إِذَا اكْتَالُوا عَلَى النَّاسِ يَسْتَوْفُونَ", ref: "83:2" },
+                { text: "وَإِذَا كَالُوا أَوْ وَزَنُوا يُخْسِرُونَ", ref: "83:3" },
+                { text: "أَلَا يَظُنُّ أُولَٰئِكَ أَنَّهُم مَّبْعُوثُونَ", ref: "83:4" },
+                { text: "لِيَوْمٍ عَظِيمٍ", ref: "83:5" },
+                { text: "يَوْمَ يَقُومُ النَّاسُ لِرَبِّ الْعَالَمِينَ", ref: "83:6" },
+                { text: "كَلَّا إِنَّ كِتَابَ الْفُجَّارِ لَفِي سِجِّينٍ", ref: "83:7" },
+                { text: "وَمَا أَدْرَاكَ مَا سِجِّينٌ", ref: "83:8" },
+                { text: "كِتَابٌ مَّرْقُومٌ", ref: "83:9" },
+                { text: "وَيْلٌ يَوْمَئِذٍ لِّلْمُكَذِّبِينَ", ref: "83:10" },
+                { text: "الَّذِينَ يُكَذِّبُونَ بِيَوْمِ الدِّينِ", ref: "83:11" },
+                { text: "وَمَا يُكَذِّبُ بِهِ إِلَّا كُلُّ مُعْتَدٍ أَثِيمٍ", ref: "83:12" },
+                { text: "إِذَا تُتْلَىٰ عَلَيْهِ آيَاتُنَا قَالَ أَسَاطِيرُ الْأَوَّلِينَ", ref: "83:13" },
+                { text: "كَلَّا بَلْ رَانَ عَلَىٰ قُلُوبِهِم مَّا كَانُوا يَكْسِبُونَ", ref: "83:14" },
+                { text: "كَلَّا إِنَّهُمْ عَن رَّبِّهِمْ يَوْمَئِذٍ لَّمَحْجُوبُونَ", ref: "83:15" },
+                { text: "ثُمَّ إِنَّهُمْ لَصَالُو الْجَحِيمِ", ref: "83:16" },
+                { text: "ثُمَّ يُقَالُ هَٰذَا الَّذِي كُنتُم بِهِ تُكَذِّبُونَ", ref: "83:17" },
+                { text: "كَلَّا إِنَّ كِتَابَ الْأَبْرَارِ لَفِي عِلِّيِّينَ", ref: "83:18" },
+                { text: "وَمَا أَدْرَاكَ مَا عِلِّيُّونَ", ref: "83:19" },
+                { text: "كِتَابٌ مَّرْقُومٌ", ref: "83:20" },
+                { text: "يَشْهَدُهُ الْمُقَرَّبُونَ", ref: "83:21" },
+                { text: "إِنَّ الْأَبْرَارَ لَفِي نَعِيمٍ", ref: "83:22" },
+                { text: "عَلَى الْأَرَائِكِ يَنظُرُونَ", ref: "83:23" },
+                { text: "تَعْرِفُ فِي وُجُوهِهِمْ نَضْرَةَ النَّعِيمِ", ref: "83:24" },
+                { text: "يُسْقَوْنَ مِن رَّحِيقٍ مَّخْتُومٍ", ref: "83:25" },
+                { text: "خِتَامُهُ مِسْكٌ ۚ وَفِي ذَٰلِكَ فَلْيَتَنَافَسِ الْمُتَنَافِسُونَ", ref: "83:26" },
+                { text: "وَمِزَاجُهُ مِن تَسْنِيمٍ", ref: "83:27" },
+                { text: "عَيْنًا يَشْرَبُ بِهَا الْمُقَرَّبُونَ", ref: "83:28" },
+                { text: "إِنَّ الَّذِينَ أَجْرَمُوا كَانُوا مِنَ الَّذِينَ آمَنُوا يَضْحَكُونَ", ref: "83:29" },
+                { text: "وَإِذَا مَرُّوا بِهِمْ يَتَغَامَزُونَ", ref: "83:30" },
+                { text: "وَإِذَا انقَلَبُوا إِلَىٰ أَهْلِهِمُ انقَلَبُوا فَكِهِينَ", ref: "83:31" },
+                { text: "وَإِذَا رَأَوْهُمْ قَالُوا إِنَّ هَٰؤُلَاءِ لَضَالُّونَ", ref: "83:32" },
+                { text: "وَمَا أُرْسِلُوا عَلَيْهِمْ حَافِظِينَ", ref: "83:33" },
+                { text: "فَالْيَوْمَ الَّذِينَ آمَنُوا مِنَ الْكُفَّارِ يَضْحَكُونَ", ref: "83:34" },
+                { text: "عَلَى الْأَرَائِكِ يَنظُرُونَ", ref: "83:35" },
+                { text: "هَلْ ثُوِّبَ الْكُفَّارُ مَا كَانُوا يَفْعَلُونَ", ref: "83:36" }
+            ];
+
+            // ---------- DOM refs ----------
+            const girlEmoji = document.getElementById('girlEmoji');
+            const speechBubble = document.getElementById('speechBubble');
+            const questionVerse = document.getElementById('questionVerse');
+            const optionsContainer = document.getElementById('optionsContainer');
+            const newTextBtn = document.getElementById('newTextBtn');
+            const resetBtn = document.getElementById('resetBtn');
+            const feedbackMsg = document.getElementById('feedbackMsg');
+            const stickerGrid = document.getElementById('stickerGrid');
+            const stickerCountSpan = document.getElementById('stickerCount');
+
+            // ---------- state ----------
+            let currentIndex = 0;          // index of the question ayah in AYAHS
+            let collectedStickers = [];
+            let answered = false;          // prevent multiple answers for same question
+
+            // ---------- helper: update sticker display and counter ----------
+            function updateStickerDisplay() {
+                stickerCountSpan.textContent = collectedStickers.length;
+                stickerGrid.innerHTML = '';
+
+                if (collectedStickers.length === 0) {
+                    const emptyMsg = document.createElement('span');
+                    emptyMsg.className = 'empty-sticker-msg';
+                    emptyMsg.textContent = '✨ no hasanat yet – answer perfectly! ✨';
+                    stickerGrid.appendChild(emptyMsg);
+                    return;
+                }
+
+                collectedStickers.forEach((emoji, index) => {
+                    const span = document.createElement('span');
+                    span.className = 'sticker-item';
+                    span.textContent = emoji;
+                    span.style.animationDelay = `${index * 0.03}s`;
+                    stickerGrid.appendChild(span);
+                });
+            }
+
+            // ---------- add a sticker ----------
+            function addSticker() {
+                const randomEmoji = STICKER_EMOJIS[Math.floor(Math.random() * STICKER_EMOJIS.length)];
+                collectedStickers.push(randomEmoji);
+                updateStickerDisplay();
+                return randomEmoji;
+            }
+
+            // ---------- celebrate ----------
+            function celebratePerfect(addedStickerEmoji) {
+                girlEmoji.classList.add('perfect');
+                setTimeout(() => {
+                    girlEmoji.classList.remove('perfect');
+                }, 600);
+
+                const compliments = [
+                    "Masha'Allah! 🌙",
+                    "Perfect! ⭐",
+                    "Beautiful recitation! 🕌",
+                    "You know it! 📖",
+                    "So proud! 💚",
+                    "Flawless! ✨",
+                    "Hasanah earned! 🏆",
+                ];
+                speechBubble.textContent = compliments[Math.floor(Math.random() * compliments.length)];
+                feedbackMsg.innerHTML = `<span class="perfect-msg">✨ PERFECT! ✨ you earned a hasanah ${addedStickerEmoji} ✨</span>`;
+            }
+
+            // ---------- shuffle array ----------
+            function shuffleArray(arr) {
+                for (let i = arr.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [arr[i], arr[j]] = [arr[j], arr[i]];
+                }
+                return arr;
+            }
+
+            // ---------- load a new question ----------
+            function loadNewQuestion() {
+                // pick a random ayah index, but avoid repeating the same one if possible
+                let newIndex;
+                if (AYAHS.length > 1) {
+                    do {
+                        newIndex = Math.floor(Math.random() * (AYAHS.length - 1));
+                    } while (newIndex === currentIndex);
+                } else {
+                    newIndex = 0;
+                }
+                currentIndex = newIndex;
+                answered = false;
+
+                const question = AYAHS[currentIndex];
+
+                // show the question verse (current ayah)
+                questionVerse.innerHTML = `${question.text}<span class="verse-ref">— Surah Al-Mutaffifin, ayah ${question.ref.split(':')[1]}</span>`;
+
+                // build options: correct next ayah + 3 random distractors
+                let correctNextIndex = currentIndex + 1;
+                // if at the last ayah, wrap to first
+                if (correctNextIndex >= AYAHS.length) {
+                    correctNextIndex = 0;
+                }
+                const correctAyah = AYAHS[correctNextIndex];
+
+                // gather distractor indices (not current, not correct)
+                let distractorIndices = [];
+                for (let i = 0; i < AYAHS.length; i++) {
+                    if (i !== currentIndex && i !== correctNextIndex) {
+                        distractorIndices.push(i);
+                    }
+                }
+                // pick 3 random distractors
+                distractorIndices = shuffleArray(distractorIndices).slice(0, 3);
+
+                // build options array: one correct + distractors
+                const options = [
+                    { text: correctAyah.text, correct: true, ref: correctAyah.ref },
+                    ...distractorIndices.map(idx => ({
+                        text: AYAHS[idx].text,
+                        correct: false,
+                        ref: AYAHS[idx].ref
+                    }))
+                ];
+
+                // shuffle options so correct answer isn't always first
+                shuffleArray(options);
+
+                // render option buttons
+                optionsContainer.innerHTML = '';
+                options.forEach((opt, idx) => {
+                    const btn = document.createElement('button');
+                    btn.className = 'option-btn';
+                    btn.textContent = opt.text;
+                    btn.dataset.correct = opt.correct;
+                    btn.dataset.ref = opt.ref;
+                    btn.addEventListener('click', () => handleAnswer(btn, opt.correct, correctAyah));
+                    optionsContainer.appendChild(btn);
+                });
+
+                // reset feedback, speech bubble
+                feedbackMsg.textContent = '';
+                speechBubble.textContent = 'choose the next ayah!';
+                girlEmoji.classList.remove('perfect');
+            }
+
+            // ---------- handle answer selection ----------
+            function handleAnswer(btn, isCorrect, correctAyah) {
+                if (answered) return;
+                answered = true;
+
+                const allButtons = optionsContainer.querySelectorAll('.option-btn');
+                allButtons.forEach(b => {
+                    b.disabled = true;
+                });
+
+                if (isCorrect) {
+                    btn.classList.add('correct');
+                    // reveal correct answer if not already the clicked one? already is.
+                    const newSticker = addSticker();
+                    celebratePerfect(newSticker);
+                    // highlight correct answer (already done)
+                } else {
+                    btn.classList.add('wrong');
+                    feedbackMsg.textContent = `❌ not quite... the correct ayah is: ${correctAyah.text} (${correctAyah.ref})`;
+                    speechBubble.textContent = 'keep learning! 🌱';
+
+                    // mark the correct button
+                    allButtons.forEach(b => {
+                        if (b.dataset.correct === 'true') {
+                            b.classList.add('correct');
+                        }
+                    });
+                }
+            }
+
+            // ---------- reset stickers ----------
+            function resetStickers() {
+                collectedStickers = [];
+                updateStickerDisplay();
+                feedbackMsg.textContent = '';
+                speechBubble.textContent = 'fresh start! 🌱';
+                girlEmoji.classList.remove('perfect');
+                // re-enable answering for current question if possible? 
+                // We'll just reload a new question to reset state cleanly.
+                // But we keep current phrase? Better load new question after reset to clean.
+                // However reset only stickers; we should also reset the current question to avoid confusion.
+                // Let's just load a new question for clean slate.
+                loadNewQuestion();
+            }
+
+            // ---------- initialize ----------
+            function initGame() {
+                collectedStickers = [];
+                updateStickerDisplay();
+                feedbackMsg.textContent = '';
+                speechBubble.textContent = 'what comes next?';
+                // pick a random starting question
+                currentIndex = Math.floor(Math.random() * AYAHS.length);
+                loadNewQuestion();
+                // ensure question loaded overrides currentIndex? loadNewQuestion picks its own random.
+                // But we want it random anyway, so we can just call loadNewQuestion directly.
+                // To be consistent, we'll just call loadNewQuestion.
+                // But we need to set currentIndex before? Not necessary, loadNewQuestion sets it.
+                // So we'll call loadNewQuestion from scratch.
+            }
+
+            // Override init to be cleaner:
+            function startGame() {
+                collectedStickers = [];
+                updateStickerDisplay();
+                feedbackMsg.textContent = '';
+                speechBubble.textContent = 'what comes next?';
+                // pick first question
+                currentIndex = Math.floor(Math.random() * AYAHS.length);
+                loadNewQuestion();
+            }
+
+            // ---------- event listeners ----------
+            newTextBtn.addEventListener('click', () => {
+                loadNewQuestion();
+            });
+            resetBtn.addEventListener('click', () => {
+                resetStickers();
+            });
+
+            // ---------- start the game ----------
+            startGame();
+        })();
+    </script>
+</body>
+</html>

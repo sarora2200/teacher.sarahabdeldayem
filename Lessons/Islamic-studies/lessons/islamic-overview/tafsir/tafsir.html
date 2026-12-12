@@ -276,10 +276,16 @@
 
     <script>
         // Complete 114 Surahs Data.
-        // Each surah has SEPARATE English and Arabic video links:
-        //   adultUrlEn / adultUrlAr  (Adults Tafsir)
-        //   kidsUrlEn  / kidsUrlAr   (Kids Tafsir)
-        // Leave a field as "" if that language's video is not available yet.
+        // Each surah has SEPARATE English and Arabic video links.
+        //
+        // SUPPORTED SHAPES (both work side-by-side):
+        //   Single link:   adultUrlEn / adultUrlAr / kidsUrlEn / kidsUrlAr
+        //   Two parts:     adultUrlEnPart1 + adultUrlEnPart2
+        //                  adultUrlArPart1 + adultUrlArPart2
+        //                  kidsUrlEnPart1  + kidsUrlEnPart2
+        //                  kidsUrlArPart1  + kidsUrlArPart2
+        //
+        // Leave any field as "" (or omit it) if that video is not available yet.
         const surahData = [
             { id: 1, en: "Al-Fatihah", ar: "الفاتحة", meaning: "The Opening", adultUrlEn: "https://www.youtube.com/embed/EN_ADULT_1", adultUrlAr: "https://www.youtube.com/embed/AR_ADULT_1", kidsUrlEn: "https://www.youtube.com/embed/EN_KIDS_1", kidsUrlAr: "https://www.youtube.com/embed/AR_KIDS_1"},
             { id: 2, en: "Al-Baqarah", ar: "البقرة", meaning: "The Cow", adultUrlEn: "https://www.youtube.com/embed/EN_ADULT_2", adultUrlAr: "https://www.youtube.com/embed/AR_ADULT_2", kidsUrlEn: "https://www.youtube.com/embed/EN_KIDS_2", kidsUrlAr: "https://www.youtube.com/embed/AR_KIDS_2" },
@@ -385,10 +391,10 @@
             { id: 102, en: "At-Takathur", ar: "التكاثر", meaning: "The Rivalry in world increase", adultUrlEn: "", adultUrlAr: "", kidsUrlEn: "", kidsUrlAr: "" },
             { id: 103, en: "Al-'Asr", ar: "العصر", meaning: "The Declining Day, Epoch", adultUrlEn: "", adultUrlAr: "", kidsUrlEn: "", kidsUrlAr: "" },
             { id: 104, en: "Al-Humazah", ar: "الهمزة", meaning: "The Traducer", adultUrlEn: "", adultUrlAr: "", kidsUrlEn: "", kidsUrlAr: "" },
-            { id: 105, en: "Al-Fil", ar: "الفيل", meaning: "The Elephant", adultUrlEn: "", adultUrlAr: "", kidsUrlEn: "", kidsUrlAr: "" },
+            { id: 105, en: "Al-Fil", ar: "الفيل", meaning: "The Elephant", adultUrlEnPart1: "https://www.youtube.com/embed/4OmuDMilD18", adultUrlEnPart2: "https://www.youtube.com/embed/s2lnTSdre0M", adultUrlArPart1: "", adultUrlArPart2: "", kidsUrlEn: "https://www.youtube.com/embed/nHC-0cpdupQ", kidsUrlAr: "" },
             { id: 106, en: "Quraysh", ar: "قريش", meaning: "Quraysh", adultUrlEn: "", adultUrlAr: "", kidsUrlEn: "", kidsUrlAr: "" },
-            { id: 107, en: "Al-Ma'un", ar: "الماعون", meaning: "The Small Kindnesses", adultUrlEn: "", adultUrlAr: "", kidsUrlEn: "", kidsUrlAr: "" },
-            { id: 108, en: "Al-Kawthar", ar: "الكوثر", meaning: "The Abundance", adultUrlEn: "", adultUrlAr: "", kidsUrlEn: "", kidsUrlAr: "" },
+            { id: 107, en: "Al-Ma'un", ar: "الماعون", meaning: "The Small Kindnesses", adultUrlEn: "https://www.youtube.com/embed/k3dzXgZaA9U", adultUrlAr: "", kidsUrlEn: "", kidsUrlAr: "" },
+            { id: 108, en: "Al-Kawthar", ar: "الكوثر", meaning: "The Abundance", adultUrlEn: "https://www.youtube.com/embed/PVoidY4cKrI", adultUrlAr: "", kidsUrlEn: "https://www.youtube.com/embed/6wIfdepP9L4", kidsUrlAr: "" },
             { id: 109, en: "Al-Kafirun", ar: "الكافرون", meaning: "The Disbelievers", adultUrlEn: "", adultUrlAr: "", kidsUrlEn: "", kidsUrlAr: "" },
             { id: 110, en: "An-Nasr", ar: "النصر", meaning: "The Divine Support", adultUrlEn: "", adultUrlAr: "", kidsUrlEn: "", kidsUrlAr: "" },
             { id: 111, en: "Al-Masad", ar: "المسد", meaning: "The Palm Fibre", adultUrlEn: "", adultUrlAr: "", kidsUrlEn: "", kidsUrlAr: "" },
@@ -441,14 +447,41 @@
         const kidsBtn = document.getElementById('kidsBtn');
         const backBtn = document.getElementById('backBtn');
 
-        // Helper: get the video link for the CURRENT language and type
-        function getVideoUrl(surah, type, lang) {
-            if (!surah) return "";
+        // Helper: returns an array of video links for the CURRENT language and type.
+        // Supports BOTH legacy single-link fields and new two-part fields.
+        function getVideoUrls(surah, type, lang) {
+            if (!surah) return [];
+            const urls = [];
+
             if (type === 'adult') {
-                return lang === 'ar' ? surah.adultUrlAr : surah.adultUrlEn;
+                if (lang === 'ar') {
+                    if (surah.adultUrlAr && surah.adultUrlAr.trim() !== "") urls.push(surah.adultUrlAr);
+                    if (surah.adultUrlArPart1 && surah.adultUrlArPart1.trim() !== "") urls.push(surah.adultUrlArPart1);
+                    if (surah.adultUrlArPart2 && surah.adultUrlArPart2.trim() !== "") urls.push(surah.adultUrlArPart2);
+                } else {
+                    if (surah.adultUrlEn && surah.adultUrlEn.trim() !== "") urls.push(surah.adultUrlEn);
+                    if (surah.adultUrlEnPart1 && surah.adultUrlEnPart1.trim() !== "") urls.push(surah.adultUrlEnPart1);
+                    if (surah.adultUrlEnPart2 && surah.adultUrlEnPart2.trim() !== "") urls.push(surah.adultUrlEnPart2);
+                }
             } else {
-                return lang === 'ar' ? surah.kidsUrlAr : surah.kidsUrlEn;
+                if (lang === 'ar') {
+                    if (surah.kidsUrlAr && surah.kidsUrlAr.trim() !== "") urls.push(surah.kidsUrlAr);
+                    if (surah.kidsUrlArPart1 && surah.kidsUrlArPart1.trim() !== "") urls.push(surah.kidsUrlArPart1);
+                    if (surah.kidsUrlArPart2 && surah.kidsUrlArPart2.trim() !== "") urls.push(surah.kidsUrlArPart2);
+                } else {
+                    if (surah.kidsUrlEn && surah.kidsUrlEn.trim() !== "") urls.push(surah.kidsUrlEn);
+                    if (surah.kidsUrlEnPart1 && surah.kidsUrlEnPart1.trim() !== "") urls.push(surah.kidsUrlEnPart1);
+                    if (surah.kidsUrlEnPart2 && surah.kidsUrlEnPart2.trim() !== "") urls.push(surah.kidsUrlEnPart2);
+                }
             }
+
+            // De-duplicate in case legacy + part fields overlap
+            return [...new Set(urls)];
+        }
+
+        // Backwards-compatible single-link getter (returns first link, or "")
+        function getVideoUrl(surah, type, lang) {
+            return getVideoUrls(surah, type, lang)[0] || "";
         }
 
         // Change Language
@@ -535,6 +568,10 @@
             videoContainer.style.display = 'none';
             videoFrame.src = ''; 
             videoContainer.removeAttribute('data-playing-type');
+
+            // Reset part-switch buttons
+            const ps = document.getElementById('partSwitch');
+            if (ps) { ps.innerHTML = ''; ps.style.display = 'none'; }
             
             // Show appropriate title based on language
             if (currentLang === 'ar') {
@@ -545,14 +582,9 @@
                 modalTitleAr.style.display = 'none';
             }
             
-            // Check links for the CURRENT language
-            const adultUrl = getVideoUrl(currentSurah, 'adult', currentLang);
-            const kidsUrl  = getVideoUrl(currentSurah, 'kids',  currentLang);
-            const hasAdult = adultUrl && adultUrl.trim() !== "";
-            const hasKids  = kidsUrl  && kidsUrl.trim()  !== "";
-            
-            adultBtn.style.display = hasAdult ? 'inline-block' : 'none';
-            kidsBtn.style.display = hasKids ? 'inline-block' : 'none';
+            // Check links for the CURRENT language (supports both shapes)
+            const hasAdult = getVideoUrls(currentSurah, 'adult', currentLang).length > 0;
+            const hasKids  = getVideoUrls(currentSurah, 'kids',  currentLang).length > 0;
             
             if (!hasAdult && !hasKids) {
                 selectionArea.innerHTML = `<p style="color:#e74c3c; font-weight:800; font-size:1.1em;">${translations[currentLang].noVideo}</p>`;
@@ -569,18 +601,46 @@
             modalOverlay.style.display = 'flex';
         }
 
-        // Play Video
-        function playVideo(type) {
+        // Play Video (partIndex defaults to 0 = Part 1)
+        function playVideo(type, partIndex = 0) {
             if (!currentSurah) return;
-            const url = getVideoUrl(currentSurah, type, currentLang);
-            
-            if (url && url.trim() !== "") {
-                selectionArea.style.display = 'none';
-                videoContainer.style.display = 'block';
-                videoContainer.setAttribute('data-playing-type', type);
-                videoFrame.src = url;
-            } else {
+            const urls = getVideoUrls(currentSurah, type, currentLang);
+
+            if (urls.length === 0) {
                 alert(translations[currentLang].alertNoLink);
+                return;
+            }
+
+            const idx = Math.min(partIndex, urls.length - 1);
+            const url = urls[idx];
+            if (!url) {
+                alert(translations[currentLang].alertNoLink);
+                return;
+            }
+
+            selectionArea.style.display = 'none';
+            videoContainer.style.display = 'block';
+            videoContainer.setAttribute('data-playing-type', type);
+            videoFrame.src = url;
+
+            // Build/refresh part switch buttons below the iframe
+            let partSwitch = document.getElementById('partSwitch');
+            if (!partSwitch) {
+                partSwitch = document.createElement('div');
+                partSwitch.id = 'partSwitch';
+                partSwitch.style.marginTop = '12px';
+                videoContainer.insertBefore(partSwitch, backBtn);
+            }
+
+            if (urls.length > 1) {
+                partSwitch.innerHTML = urls.map((_, i) =>
+                    `<button class="btn ${i === idx ? 'btn-adult' : 'back-btn'}" style="min-width:120px;margin:0 5px;"
+                        onclick="playVideo('${type}', ${i})">Part ${i + 1}</button>`
+                ).join('');
+                partSwitch.style.display = 'block';
+            } else {
+                partSwitch.innerHTML = '';
+                partSwitch.style.display = 'none';
             }
         }
 
@@ -590,12 +650,13 @@
             videoContainer.style.display = 'none';
             videoFrame.src = '';
             videoContainer.removeAttribute('data-playing-type');
+
+            const ps = document.getElementById('partSwitch');
+            if (ps) { ps.innerHTML = ''; ps.style.display = 'none'; }
             
             if (currentSurah) {
-                const adultUrl = getVideoUrl(currentSurah, 'adult', currentLang);
-                const kidsUrl  = getVideoUrl(currentSurah, 'kids',  currentLang);
-                const hasAdult = adultUrl && adultUrl.trim() !== "";
-                const hasKids  = kidsUrl  && kidsUrl.trim()  !== "";
+                const hasAdult = getVideoUrls(currentSurah, 'adult', currentLang).length > 0;
+                const hasKids  = getVideoUrls(currentSurah, 'kids',  currentLang).length > 0;
                 
                 selectionArea.innerHTML = `
                     <p style="color: #555; font-weight:700; font-size:1.1em;" id="chooseText">${translations[currentLang].chooseText}</p>
@@ -612,6 +673,8 @@
             modalOverlay.style.display = 'none';
             videoFrame.src = '';
             videoContainer.removeAttribute('data-playing-type');
+            const ps = document.getElementById('partSwitch');
+            if (ps) { ps.innerHTML = ''; ps.style.display = 'none'; }
             currentSurah = null;
         }
 

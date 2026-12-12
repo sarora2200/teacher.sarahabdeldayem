@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌟✨ Quran Star · SUPER CHEERFUL ✨🌟</title>
+     <link rel="icon" type="image/png" href="../images/quran.png">
+  <link rel="apple-touch-icon" href="images/quran.png">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            min-height: 100%;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            /* 🌿 MEADOW BACKGROUND (from image) — no overlay */
+            background: url('../games/images/1.png') center center / cover no-repeat fixed;
+            /* Fallback soft green gradient if image fails */
+            background-color: #a8d5a8;
+            font-family: 'Comic Sans MS', 'Chalkboard SE', 'Segoe UI', 'Poppins', cursive, sans-serif;
+            padding: 70px 16px 60px;
+            overflow-x: hidden;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        /* ====== ANIMATED BACKGROUND ELEMENTS (fixed) ====== */
+        .float-emoji {
+            position: fixed;
+            pointer-events: none;
+            z-index: 1;
+            animation: floatEmoji linear infinite;
+            filter: drop-shadow(0 6px 8px rgba(0,0,0,0.15));
+        }
+
+        @keyframes floatEmoji {
+            0%   { transform: translateY(0) rotate(0deg) scale(1); opacity: 0.7; }
+            50%  { opacity: 1; }
+            100% { transform: translateY(-115vh) rotate(360deg) scale(1.2); opacity: 0; }
+        }
+
+        .sparkle-rain {
+            position: fixed;
+            pointer-events: none;
+            z-index: 1;
+            animation: sparkleFall linear infinite;
+            filter: drop-shadow(0 2px 6px rgba(255,215,0,0.9));
+        }
+
+        @keyframes sparkleFall {
+            0%   { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* ====== MAIN CARD ====== */
+        .game-wrapper {
+            background: linear-gradient(145deg, #fffdf2, #fff0c2, #ffeaa7);
+            border-radius: 80px 80px 55px 55px;
+            box-shadow: 0 35px 60px rgba(0, 0, 0, 0.35), inset 0 6px 15px rgba(255, 255, 255, 0.95);
+            padding: 3px 32px 40px;
+            max-width: 740px;
+            max-height: 90vh;
+            width: 50%;
+            border: 12px solid #ffd966;
+            position: relative;
+            z-index: 2;
+            margin: auto 0;
+            animation: cardPop 0.9s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        @keyframes cardPop {
+            0%   { transform: scale(0.7) rotate(-3deg); opacity: 0; }
+            70%  { transform: scale(1.03) rotate(1deg); }
+            100% { transform: scale(1) rotate(0deg); opacity: 1; }
+        }
+
+        /* Rainbow border glow */
+        .game-wrapper::before {
+            content: "";
+            position: absolute;
+            inset: -18px;
+            border-radius: 90px;
+            background: conic-gradient(from 0deg, #ff6b6b, #ffd966, #7fd8a4, #4ecdc4, #a78bfa, #ff6b6b);
+            z-index: -1;
+            animation: rainbowSpin 6s linear infinite;
+            filter: blur(6px);
+            opacity: 0.7;
+        }
+
+        @keyframes rainbowSpin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Top emoji decorations */
+        .game-wrapper::after {
+            content: "🌙 ⭐ ✨ 🎈 🌟";
+            position: absolute;
+            top: -55px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 38px;
+            letter-spacing: 14px;
+            white-space: nowrap;
+            filter: drop-shadow(0 6px 8px rgba(0,0,0,0.25));
+            animation: topBob 2s ease-in-out infinite alternate;
+            pointer-events: none;
+        }
+
+        @keyframes topBob {
+            0%   { transform: translateX(-50%) translateY(0); }
+            100% { transform: translateX(-50%) translateY(-8px); }
+        }
+
+        /* ====== HEADER ====== */
+        h1 {
+            text-align: center;
+            font-size: 2rem;
+            font-weight: 900;
+            color: #1f5437;
+            text-shadow:
+                0 0 5px #fff,
+                3px 3px 0 #ffe38f,
+                6px 6px 0 rgba(0, 0, 0, 0.12);
+            letter-spacing: 2px;
+            margin-top: -5px;
+            margin-bottom: 4px;
+            word-break: break-word;
+            line-height: 1.2;
+            animation: titleWiggle 3s ease-in-out infinite;
+        }
+
+        @keyframes titleWiggle {
+            0%, 100% { transform: rotate(-1deg); }
+            50%      { transform: rotate(1deg); }
+        }
+
+        .subhead {
+            text-align: center;
+            font-size: 1rem;
+            color: #4e3e1c;
+            background: linear-gradient(135deg, #ffeaa7, #ffd966);
+            display: block;
+            width: fit-content;
+            margin: 0 auto 16px;
+            padding: 10px 38px;
+            border-radius: 60px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            box-shadow:
+                inset 0 4px 10px rgba(255, 255, 255, 0.95),
+                inset 0 -4px 6px rgba(0, 0, 0, 0.08),
+                0 8px 0 #c9a84c,
+                0 0 30px rgba(255, 215, 0, 0.6);
+            border: 3px solid #fff5d6;
+            animation: subheadPulse 1.8s ease-in-out infinite alternate;
+        }
+
+        @keyframes subheadPulse {
+            0%   { transform: translateY(-2px) scale(1); }
+            100% { transform: translateY(-6px) scale(1.03); }
+        }
+
+        /* ====== SCORE BOARD ====== */
+        .score-board {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: linear-gradient(135deg, #e8dcc6, #fff3d6);
+            border-radius: 100px;
+            padding: 9px 24px;
+            margin-bottom: 22px;
+            border: 5px solid #b5904b;
+            box-shadow: inset 0 6px 12px rgba(255, 255, 255, 0.9), 0 10px 0 #7a5e35;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .score-label {
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #3e2e1a;
+            font-weight: 900;
+        }
+
+        .score-label .star-icon {
+            font-size: 1rem;
+            animation: spinStar 3s linear infinite;
+            display: inline-block;
+        }
+
+        @keyframes spinStar {
+            0%   { transform: rotate(0deg) scale(1); }
+            50%  { transform: rotate(180deg) scale(1.2); }
+            100% { transform: rotate(360deg) scale(1); }
+        }
+
+        #scoreDisplay {
+            background: linear-gradient(145deg, #1d3e2b, #2e6b45);
+            color: #ffecb3;
+            padding: 2px 3px;
+            border-radius: 40px;
+            font-size: 1rem;
+            min-width: 105px;
+            text-align: center;
+            box-shadow: inset 0 -5px 0 #0e2217, 0 6px 0 #0b1e13, 0 0 25px rgba(255, 215, 0, 0.5);
+            border: 2px solid #a8d5a8;
+            font-weight: 900;
+            letter-spacing: 1px;
+            display: inline-block;
+        }
+
+        #scoreDisplay.bump {
+            animation: scoreBump 0.35s ease;
+        }
+
+        @keyframes scoreBump {
+            0%   { transform: scale(1); }
+            40%  { transform: scale(1.35) rotate(5deg); }
+            100% { transform: scale(1) rotate(0); }
+        }
+
+        .reset-btn {
+            background: linear-gradient(145deg, #ffb347, #ff8c42);
+            border: none;
+            border-radius: 50px;
+            padding: 2px 3px;
+            font-size: 1rem;
+            font-weight: 900;
+            color: #2a1e0c;
+            box-shadow: 0 8px 0 #b5651d, 0 12px 18px rgba(0, 0, 0, 0.35);
+            cursor: pointer;
+            transition: all 0.07s ease;
+            border: 3px solid #ffeab0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            letter-spacing: 0.5px;
+            font-family: inherit;
+        }
+
+        .reset-btn:hover {
+            filter: brightness(1.1);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 0 #b5651d, 0 15px 20px rgba(0, 0, 0, 0.35);
+        }
+
+        .reset-btn:active {
+            transform: translateY(7px);
+            box-shadow: 0 1px 0 #b5651d, 0 6px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        /* ====== STAR GRID (COMPACT) ====== */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(6, .002fr);
+            gap: 6px;
+            justify-content: center;
+            margin: 1px 0 1px;
+            flex: 1 1 0;
+            min-height: .2;
+            align-content: center;
+        }
+
+        .star-card {
+            aspect-ratio: 1 / 1;
+            background: radial-gradient(circle at 30% 25%, #fffbe6, #ffefb0, #ffd966);
+            border-radius: 50% 42% 50% 42% / 42% 50% 42% 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.3rem;
+            cursor: pointer;
+            box-shadow: 0 6px 0 #c9a84c, 0 10px 14px rgba(0, 0, 0, 0.35), 0 0 14px rgba(255, 215, 0, 0.45);
+            transition: all 0.12s ease;
+            border: 2px solid #fff5cc;
+            animation: starFloat 3s infinite alternate ease-in-out;
+            position: relative;
+            width: 100%;
+            max-height: 100%;
+        }
+
+        .star-card::before {
+            content: "";
+            position: absolute;
+            inset: -3px;
+            border-radius: inherit;
+            background: radial-gradient(circle at 25% 20%, rgba(255,255,255,0.9), transparent 60%);
+            pointer-events: none;
+        }
+
+        .star-card:nth-child(1)  { animation-delay: 0.0s; }
+        .star-card:nth-child(2)  { animation-delay: 0.2s; }
+        .star-card:nth-child(3)  { animation-delay: 0.4s; }
+        .star-card:nth-child(4)  { animation-delay: 0.6s; }
+        .star-card:nth-child(5)  { animation-delay: 0.15s; }
+        .star-card:nth-child(6)  { animation-delay: 0.35s; }
+        .star-card:nth-child(7)  { animation-delay: 0.55s; }
+        .star-card:nth-child(8)  { animation-delay: 0.75s; }
+        .star-card:nth-child(9)  { animation-delay: 0.1s; }
+        .star-card:nth-child(10) { animation-delay: 0.3s; }
+        .star-card:nth-child(11) { animation-delay: 0.5s; }
+        .star-card:nth-child(12) { animation-delay: 0.7s; }
+
+        @keyframes starFloat {
+            0%   { transform: translateY(0) rotate(-3deg) scale(1); }
+            100% { transform: translateY(-5px) rotate(3deg) scale(1.03); }
+        }
+
+        .star-card:hover {
+            filter: brightness(1.12) saturate(1.2);
+            transform: scale(1.08) rotate(5deg) !important;
+            box-shadow: 0 6px 0 #c9a84c, 0 14px 20px rgba(0, 0, 0, 0.4), 0 0 24px rgba(255, 215, 0, 0.8);
+            z-index: 10;
+        }
+
+        .star-card:active {
+            transform: translateY(5px) scale(0.92) rotate(0deg) !important;
+            box-shadow: 0 2px 0 #c9a84c, 0 6px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .star-card.collected {
+            background: linear-gradient(145deg, #d4c9ad, #c2b490);
+            box-shadow: 0 3px 0 #7f6b44, 0 6px 8px rgba(0, 0, 0, 0.25);
+            transform: translateY(5px) scale(0.92) rotate(0deg) !important;
+            cursor: default;
+            border-color: #b6a078;
+            animation: none;
+            pointer-events: none;
+            filter: grayscale(0.2);
+        }
+
+        .star-card.collected span {
+            display: none;
+        }
+
+        .star-card.collected::after {
+            content: "✅";
+            font-size: 0.8rem;
+            line-height: 1;
+            position: relative;
+            z-index: 2;
+            animation: checkPop 0.4s ease-out;
+        }
+
+        @keyframes checkPop {
+            0%   { transform: scale(0) rotate(-45deg); }
+            70%  { transform: scale(1.3) rotate(10deg); }
+            100% { transform: scale(1) rotate(0deg); }
+        }
+
+        /* ====== MESSAGE AREA ====== */
+        .message-area {
+            text-align: center;
+            background: linear-gradient(145deg, #fff5de, #ffefc0);
+            border-radius: 50px;
+            padding: 1px 14px;
+            margin: 20px 0 8px;
+            border: 4px dashed #e0b44c;
+            min-height: 10px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            box-shadow: inset 0 5px 12px rgba(255, 255, 255, 0.95), 0 6px 0 #d9c48b;
+            transition: background 0.4s, transform 0.3s;
+        }
+
+        .message-area.celebrate {
+            background: linear-gradient(145deg, #fff7b0, #ffd966);
+            animation: celebrateShake 0.6s ease infinite alternate;
+        }
+
+        @keyframes celebrateShake {
+            0%   { transform: rotate(-1deg) scale(1); }
+            100% { transform: rotate(1deg) scale(1.02); }
+        }
+
+        .message-text {
+            font-size: 1rem;
+            font-weight: 900;
+            color: #3d2b10;
+            line-height: 1.4;
+            word-break: break-word;
+            padding: 0 5px;
+            transition: color 0.3s;
+        }
+
+        .message-sub {
+            font-size: 1rem;
+            color: #7c5d34;
+            margin-top: 6px;
+            font-style: italic;
+            font-weight: 700;
+        }
+
+        .win-message {
+            color: #1f5437;
+            font-size: 1rem;
+            font-weight: 900;
+            text-shadow: 0 3px 0 #ffe38f, 0 0 40px #ffd966;
+            animation: winPulse 0.9s infinite alternate;
+        }
+
+        @keyframes winPulse {
+            0%   { transform: scale(1) rotate(-1deg); }
+            100% { transform: scale(1.08) rotate(1deg); }
+        }
+
+        /* ====== FLOATING POPUPS ====== */
+        .pop-score {
+            position: fixed;
+            font-size: 1rem;
+            font-weight: 900;
+            color: #ffd700;
+            text-shadow: 3px 3px 0 #2d6a4f, 0 0 25px #fff, 0 0 50px #ffd966;
+            pointer-events: none;
+            z-index: 1000;
+            animation: popUpFade 1s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+
+        @keyframes popUpFade {
+            0%   { transform: translateY(0) scale(0.5) rotate(-10deg); opacity: 1; }
+            40%  { transform: translateY(-50px) scale(1.4) rotate(8deg); opacity: 1; }
+            100% { transform: translateY(-110px) scale(1.8) rotate(-5deg); opacity: 0; }
+        }
+
+        .emoji-burst {
+            position: fixed;
+            font-size: 1rem;
+            pointer-events: none;
+            z-index: 999;
+            animation: emojiBurst 1.2s ease-out forwards;
+        }
+
+        @keyframes emojiBurst {
+            0%   { transform: translate(0, 0) scale(0.5) rotate(0deg); opacity: 1; }
+            100% { transform: translate(var(--dx), var(--dy)) scale(1.4) rotate(var(--rot)); opacity: 0; }
+        }
+
+        /* ====== CONFETTI ====== */
+        .confetti {
+            position: fixed;
+            width: 14px;
+            height: 14px;
+            pointer-events: none;
+            z-index: 999;
+            animation: confettiFall 2.8s ease-in forwards;
+        }
+
+        @keyframes confettiFall {
+            0%   { transform: translateY(-5vh) rotate(0deg) scale(1); opacity: 1; }
+            100% { transform: translateY(105vh) rotate(900deg) scale(0.7); opacity: 0; }
+        }
+
+        /* ====== CHEERLEADER CHARACTERS ====== */
+        .cheer-char {
+            position: absolute;
+            font-size: 2rem;
+            pointer-events: none;
+            z-index: 3;
+            filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0.3));
+        }
+
+        .cheer-char.left {
+            top: -30px;
+            left: 12px;
+            animation: cheerBounce 1.3s infinite alternate;
+        }
+
+        .cheer-char.right {
+            top: -30px;
+            right: 12px;
+            animation: cheerBounce 1.3s infinite alternate-reverse;
+        }
+
+        @keyframes cheerBounce {
+            0%   { transform: translateY(0) rotate(-10deg) scale(1); }
+            100% { transform: translateY(-15px) rotate(10deg) scale(1.15); }
+        }
+
+        /* ====== RESPONSIVE ====== */
+        @media (max-width: 580px) {
+            body { padding: 55px 10px 40px; }
+            .game-wrapper {
+                padding: 22px 16px 30px;
+                border-radius: 55px;
+                border-width: 8px;
+            }
+            .game-wrapper::before { inset: -12px; border-radius: 62px; }
+            .game-wrapper::after {
+                font-size: 24px;
+                letter-spacing: 8px;
+                top: -42px;
+            }
+            h1 { font-size: 1rem; }
+            .subhead { font-size: 1rem; padding: 8px 22px; }
+            .grid-container { gap: 10px; }
+            .star-card { font-size: 1rem; }
+            .score-label { font-size: 1rem; }
+            #scoreDisplay { font-size: 1rem; min-width: 75px; padding: 6px 16px; }
+            .reset-btn { font-size: 1rem; padding: 10px 20px; }
+            .message-text { font-size: 1rem; }
+            .win-message { font-size: 1rem; }
+            .cheer-char { font-size: 1rem; top: -22px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- ===== FLOATING BACKGROUND EMOJIS ===== -->
+    <div class="float-emoji" style="left: 3%;  bottom: -60px; font-size: 4rem;   animation-duration: 16s; animation-delay: 0s;">🎈</div>
+    <div class="float-emoji" style="left: 12%; bottom: -80px; font-size: 3rem;   animation-duration: 22s; animation-delay: 3s;">🌟</div>
+    <div class="float-emoji" style="left: 22%; bottom: -50px; font-size: 3.5rem; animation-duration: 19s; animation-delay: 1s;">🌈</div>
+    <div class="float-emoji" style="left: 35%; bottom: -70px; font-size: 2.8rem; animation-duration: 24s; animation-delay: 6s;">🎉</div>
+    <div class="float-emoji" style="left: 48%; bottom: -90px; font-size: 3.8rem; animation-duration: 20s; animation-delay: 2s;">🎈</div>
+    <div class="float-emoji" style="left: 60%; bottom: -60px; font-size: 3rem;   animation-duration: 18s; animation-delay: 8s;">✨</div>
+    <div class="float-emoji" style="left: 72%; bottom: -80px; font-size: 4rem;   animation-duration: 23s; animation-delay: 4s;">🎈</div>
+    <div class="float-emoji" style="left: 83%; bottom: -50px; font-size: 3.2rem; animation-duration: 17s; animation-delay: 9s;">🌙</div>
+    <div class="float-emoji" style="left: 92%; bottom: -70px; font-size: 3.6rem; animation-duration: 21s; animation-delay: 5s;">⭐</div>
+
+    <!-- Sparkle rain -->
+    <div class="sparkle-rain" style="left: 8%;  font-size: 1.6rem; animation-duration: 9s;  animation-delay: 0s;">✨</div>
+    <div class="sparkle-rain" style="left: 27%; font-size: 1.2rem; animation-duration: 11s; animation-delay: 2s;">✨</div>
+    <div class="sparkle-rain" style="left: 52%; font-size: 1.8rem; animation-duration: 8s;  animation-delay: 4s;">✨</div>
+    <div class="sparkle-rain" style="left: 78%; font-size: 1.4rem; animation-duration: 12s; animation-delay: 1s;">✨</div>
+    <div class="sparkle-rain" style="left: 94%; font-size: 1.7rem; animation-duration: 10s; animation-delay: 6s;">✨</div>
+
+    <!-- ===== MAIN GAME CARD ===== -->
+    <div class="game-wrapper" id="gameWrapper">
+        <div class="cheer-char left">🐣</div>
+        <div class="cheer-char right">🦋</div>
+
+        <h1>🌙 Quran Star 🌟</h1>
+        <div class="subhead">✨ Masha'Allah · Collect the Blessings ✨</div>
+
+        <div class="score-board">
+            <div class="score-label">
+                <span class="star-icon">⭐</span>
+                <span id="scoreDisplay">0</span>
+            </div>
+            <button class="reset-btn" id="resetButton">🔄 Play Again</button>
+        </div>
+
+        <div class="grid-container" id="grid"></div>
+
+        <div class="message-area" id="messageArea">
+            <div class="message-text" id="messageText">👆 Tap the stars to collect good deeds!</div>
+            <div class="message-sub" id="messageSub">Every star is a blessing ✨</div>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            const TOTAL_STARS = 12;
+            const STAR_EMOJIS = ['⭐', '🌟', '✨', '💫'];
+            const POINTS_PER_STAR = 10;
+            const HAPPY_EMOJIS = ['🎉', '🌟', '✨', '🎊', '💫', '🥳', '🎈', '💖', '🌈', '⭐', '🦋', '🌸'];
+            const PRAISE_MESSAGES = [
+                'Masha\'Allah! 🌟', 'Excellent! 🎉', 'Wonderful! ✨', 'Beautiful! 💫',
+                'Amazing! 🥳', 'Great job! 🎊', 'Fantastic! 🌈', 'Superb! 💖',
+                'Well done! 🎈', 'Keep going! ⭐'
+            ];
+
+            let score = 0, starsCollected = 0, gameWon = false;
+
+            // ===== SOUND ENGINE (Web Audio API — no external files needed) =====
+            let audioCtx = null;
+
+            function getAudioContext() {
+                if (!audioCtx) {
+                    const Ctx = window.AudioContext || window.webkitAudioContext;
+                    if (Ctx) audioCtx = new Ctx();
+                }
+                if (audioCtx && audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+                return audioCtx;
+            }
+
+            // A cheerful "ding" chime — layered sine tones that rise in pitch
+            function playStarChime() {
+                const ctx = getAudioContext();
+                if (!ctx) return;
+
+                const now = ctx.currentTime;
+                // Pentatonic happy notes (C5, E5, G5, A5, C6)
+                const notes = [523.25, 659.25, 783.99, 880.00, 1046.50];
+
+                // Pick 3 notes that rise for a cheerful sparkle
+                const baseIndex = Math.floor(Math.random() * 2); // 0 or 1
+                const chosen = [notes[baseIndex], notes[baseIndex + 1], notes[baseIndex + 2]];
+
+                chosen.forEach((freq, i) => {
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(freq, now + i * 0.06);
+
+                    const start = now + i * 0.06;
+                    const dur = 0.22;
+                    gain.gain.setValueAtTime(0.0001, start);
+                    gain.gain.exponentialRampToValueAtTime(0.22, start + 0.01);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, start + dur);
+
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start(start);
+                    osc.stop(start + dur + 0.05);
+                });
+
+                // Soft sparkle "ping" on top
+                const ping = ctx.createOscillator();
+                const pingGain = ctx.createGain();
+                ping.type = 'triangle';
+                ping.frequency.setValueAtTime(1567.98, now + 0.12); // G6
+                pingGain.gain.setValueAtTime(0.0001, now + 0.12);
+                pingGain.gain.exponentialRampToValueAtTime(0.12, now + 0.14);
+                pingGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.45);
+                ping.connect(pingGain);
+                pingGain.connect(ctx.destination);
+                ping.start(now + 0.12);
+                ping.stop(now + 0.5);
+            }
+
+            // Big happy fanfare for winning
+            function playWinFanfare() {
+                const ctx = getAudioContext();
+                if (!ctx) return;
+
+                const now = ctx.currentTime;
+                // C5 E5 G5 C6 — classic happy arpeggio
+                const notes = [523.25, 659.25, 783.99, 1046.50];
+                notes.forEach((freq, i) => {
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(freq, now + i * 0.12);
+
+                    const start = now + i * 0.12;
+                    const dur = 0.5;
+                    gain.gain.setValueAtTime(0.0001, start);
+                    gain.gain.exponentialRampToValueAtTime(0.28, start + 0.02);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, start + dur);
+
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start(start);
+                    osc.stop(start + dur + 0.05);
+                });
+            }
+
+            // ===== VICTORY FANFARE (plays when the final sparkle celebration begins) =====
+            function playVictoryFanfare() {
+                const ctx = getAudioContext();
+                if (!ctx) return;
+
+                const now = ctx.currentTime;
+                // Grand, uplifting sequence: G4 C5 E5 G5 C6 E6 C6
+                const melody = [392.00, 523.25, 659.25, 783.99, 1046.50, 1318.51, 1046.50];
+                const timing = [0.0, 0.15, 0.30, 0.45, 0.65, 0.85, 1.10];
+                const durations = [0.15, 0.15, 0.15, 0.20, 0.20, 0.25, 0.60];
+
+                melody.forEach((freq, i) => {
+                    const start = now + timing[i];
+                    const dur = durations[i];
+
+                    // Main tone
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(freq, start);
+                    gain.gain.setValueAtTime(0.0001, start);
+                    gain.gain.exponentialRampToValueAtTime(0.30, start + 0.02);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, start + dur);
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start(start);
+                    osc.stop(start + dur + 0.05);
+
+                    // Bright harmonic layer for sparkle
+                    const osc2 = ctx.createOscillator();
+                    const gain2 = ctx.createGain();
+                    osc2.type = 'triangle';
+                    osc2.frequency.setValueAtTime(freq * 2, start);
+                    gain2.gain.setValueAtTime(0.0001, start);
+                    gain2.gain.exponentialRampToValueAtTime(0.10, start + 0.02);
+                    gain2.gain.exponentialRampToValueAtTime(0.0001, start + dur * 0.7);
+                    osc2.connect(gain2);
+                    gain2.connect(ctx.destination);
+                    osc2.start(start);
+                    osc2.stop(start + dur + 0.05);
+                });
+
+                // Shimmering finale "ping"
+                const shimmerStart = now + 1.10;
+                const shimmerOsc = ctx.createOscillator();
+                const shimmerGain = ctx.createGain();
+                shimmerOsc.type = 'sine';
+                shimmerOsc.frequency.setValueAtTime(2093.00, shimmerStart); // C7
+                shimmerGain.gain.setValueAtTime(0.0001, shimmerStart);
+                shimmerGain.gain.exponentialRampToValueAtTime(0.12, shimmerStart + 0.05);
+                shimmerGain.gain.exponentialRampToValueAtTime(0.0001, shimmerStart + 1.2);
+                shimmerOsc.connect(shimmerGain);
+                shimmerGain.connect(ctx.destination);
+                shimmerOsc.start(shimmerStart);
+                shimmerOsc.stop(shimmerStart + 1.3);
+            }
+
+            function playResetSound() {
+                const ctx = getAudioContext();
+                if (!ctx) return;
+                const now = ctx.currentTime;
+                [783.99, 659.25, 523.25].forEach((freq, i) => {
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(freq, now + i * 0.08);
+                    const start = now + i * 0.08;
+                    const dur = 0.18;
+                    gain.gain.setValueAtTime(0.0001, start);
+                    gain.gain.exponentialRampToValueAtTime(0.16, start + 0.01);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, start + dur);
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start(start);
+                    osc.stop(start + dur + 0.05);
+                });
+            }
+
+            // Unlock audio on first user interaction (browser requirement)
+            function unlockAudio() {
+                getAudioContext();
+            }
+            document.addEventListener('pointerdown', unlockAudio, { once: true });
+
+            // ===== DOM =====
+            const gridContainer = document.getElementById('grid');
+            const scoreDisplay = document.getElementById('scoreDisplay');
+            const messageText = document.getElementById('messageText');
+            const messageSub = document.getElementById('messageSub');
+            const messageArea = document.getElementById('messageArea');
+            const resetButton = document.getElementById('resetButton');
+
+            function randomFrom(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+
+            function showPopScore(x, y, points) {
+                const pop = document.createElement('div');
+                pop.className = 'pop-score';
+                pop.textContent = `+${points}`;
+                pop.style.left = (x - 35) + 'px';
+                pop.style.top = (y - 50) + 'px';
+                document.body.appendChild(pop);
+                setTimeout(() => pop.remove(), 1000);
+            }
+
+            function emojiBurst(x, y, count = 6) {
+                for (let i = 0; i < count; i++) {
+                    const el = document.createElement('div');
+                    el.className = 'emoji-burst';
+                    el.textContent = randomFrom(HAPPY_EMOJIS);
+                    const angle = (Math.PI * 2 * i) / count + Math.random() * 0.5;
+                    const dist = 80 + Math.random() * 120;
+                    el.style.left = x + 'px';
+                    el.style.top = y + 'px';
+                    el.style.setProperty('--dx', (Math.cos(angle) * dist) + 'px');
+                    el.style.setProperty('--dy', (Math.sin(angle) * dist - 40) + 'px');
+                    el.style.setProperty('--rot', (Math.random() * 720 - 360) + 'deg');
+                    el.style.fontSize = (1.6 + Math.random() * 1.8) + 'rem';
+                    document.body.appendChild(el);
+                    setTimeout(() => el.remove(), 1200);
+                }
+            }
+
+            function burstConfetti(count = 40) {
+                const colors = ['#ff6b6b','#ffd966','#7fd8a4','#4ecdc4','#a78bfa','#ff69b4','#ffb347','#ffecb3','#f7e5b5','#ff8c42','#a8d5a8','#ffeaa7'];
+                for (let i = 0; i < count; i++) {
+                    const piece = document.createElement('div');
+                    piece.className = 'confetti';
+                    piece.style.left = Math.random() * 100 + 'vw';
+                    piece.style.top = '-5vh';
+                    piece.style.width = (8 + Math.random() * 14) + 'px';
+                    piece.style.height = (8 + Math.random() * 14) + 'px';
+                    piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+                    piece.style.borderRadius = Math.random() > 0.5 ? '50%' : '3px';
+                    piece.style.animationDuration = (2 + Math.random() * 1.8) + 's';
+                    piece.style.animationDelay = (Math.random() * 0.5) + 's';
+                    document.body.appendChild(piece);
+                    setTimeout(() => piece.remove(), 4000);
+                }
+            }
+
+            function updateUI() {
+                scoreDisplay.textContent = score;
+                scoreDisplay.classList.add('bump');
+                setTimeout(() => scoreDisplay.classList.remove('bump'), 350);
+
+                if (gameWon) {
+                    messageText.innerHTML = '🎉🎊 MASHA\'ALLAH! 🎊🎉';
+                    messageText.classList.add('win-message');
+                    messageSub.textContent = 'You collected ALL the stars! May Allah bless you! 🌟💖✨';
+                    messageArea.classList.add('celebrate');
+                } else {
+                    messageText.classList.remove('win-message');
+                    messageArea.classList.remove('celebrate');
+
+                    if (starsCollected === 0) {
+                        messageText.textContent = '👆 Tap the stars to collect good deeds!';
+                        messageSub.textContent = 'Every star is a blessing ✨';
+                    } else if (starsCollected === 1) {
+                        messageText.textContent = '🌟 First star! Great start!';
+                        messageSub.textContent = 'Keep going, you can do it! 💪';
+                    } else if (starsCollected < 4) {
+                        messageText.textContent = '✨ ' + randomFrom(PRAISE_MESSAGES);
+                        messageSub.textContent = `${starsCollected} stars collected — you're doing wonderful! 🎈`;
+                    } else if (starsCollected < 7) {
+                        messageText.textContent = '🌈 ' + randomFrom(PRAISE_MESSAGES);
+                        messageSub.textContent = `${starsCollected} stars! Your reward is shining bright! ✨`;
+                    } else if (starsCollected < 10) {
+                        messageText.textContent = '💫 ' + randomFrom(PRAISE_MESSAGES);
+                        messageSub.textContent = `${starsCollected} stars! Amazing progress! 🎉`;
+                    } else if (starsCollected < TOTAL_STARS) {
+                        messageText.textContent = '🔥 SO CLOSE! Almost there!';
+                        messageSub.textContent = `Only ${TOTAL_STARS - starsCollected} star${TOTAL_STARS - starsCollected > 1 ? 's' : ''} left! 💪`;
+                    }
+                }
+            }
+
+            function handleStarClick(event) {
+                const star = event.currentTarget;
+                if (star.classList.contains('collected') || gameWon) return;
+
+                star.classList.add('collected');
+                const span = star.querySelector('span');
+                if (span) span.style.display = 'none';
+
+                starsCollected++;
+                score += POINTS_PER_STAR;
+
+                // 🔊 Cheerful sound on every star collect
+                playStarChime();
+
+                const rect = star.getBoundingClientRect();
+                const cx = rect.left + rect.width / 2;
+                const cy = rect.top + rect.height / 2;
+
+                showPopScore(cx, cy, POINTS_PER_STAR);
+                emojiBurst(cx, cy, 7);
+
+                if (starsCollected % 3 === 0 && starsCollected < TOTAL_STARS) {
+                    burstConfetti(18);
+                }
+
+                if (starsCollected === TOTAL_STARS) {
+                    gameWon = true;
+                    // 🎺 Victory fanfare plays right as the final sparkle celebration begins
+                    playVictoryFanfare();
+
+                    burstConfetti(100);
+                    setTimeout(() => burstConfetti(80), 400);
+                    setTimeout(() => burstConfetti(60), 800);
+                    const centerX = window.innerWidth / 2;
+                    const centerY = window.innerHeight / 2;
+                    emojiBurst(centerX, centerY, 15);
+                    setTimeout(() => emojiBurst(centerX, centerY - 100, 12), 300);
+                }
+
+                updateUI();
+            }
+
+            function createStarCard(index) {
+                const card = document.createElement('div');
+                card.className = 'star-card';
+
+                const emojiSpan = document.createElement('span');
+                emojiSpan.textContent = STAR_EMOJIS[index % STAR_EMOJIS.length];
+                emojiSpan.style.fontSize = '3.4rem';
+                emojiSpan.style.lineHeight = '1';
+                emojiSpan.style.position = 'relative';
+                emojiSpan.style.zIndex = '1';
+                card.appendChild(emojiSpan);
+
+                card.addEventListener('click', handleStarClick);
+                card.dataset.index = index;
+                return card;
+            }
+
+            function resetGame() {
+                score = 0;
+                starsCollected = 0;
+                gameWon = false;
+
+                gridContainer.innerHTML = '';
+                for (let i = 0; i < TOTAL_STARS; i++) {
+                    const starCard = createStarCard(i);
+                    starCard.style.animationDelay = (i * 0.07).toFixed(2) + 's';
+                    gridContainer.appendChild(starCard);
+                }
+
+                scoreDisplay.textContent = '0';
+                messageText.textContent = '👆 Tap the stars to collect good deeds!';
+                messageText.classList.remove('win-message');
+                messageSub.textContent = 'Every star is a blessing ✨';
+                messageArea.classList.remove('celebrate');
+
+                burstConfetti(15);
+            }
+
+            function initGame() {
+                resetGame();
+                resetButton.addEventListener('click', function() {
+                    playResetSound();
+                    resetGame();
+                });
+            }
+
+            if (document.readyState === 'loading') {
+                window.addEventListener('DOMContentLoaded', initGame);
+            } else {
+                initGame();
+            }
+        })();
+    </script>
+</body>
+</html>
